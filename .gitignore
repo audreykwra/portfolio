@@ -1,0 +1,38 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/.next-dev/
+/.next-build/
+/out/
+
+# vercel
+/.vercel
+
+# production
+/build
+
+# source originals — the site serves its own copies from public/, so these
+# working files stay local instead of bloating every clone and deploy.
+/images/
+/videos/
+
+# machine-local Claude Code permissions
+.claude/settings.local.json
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# env files
+.env*
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts

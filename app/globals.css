@@ -1,0 +1,51 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  /* Smooth scrolling when nav links jump to a section */
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: theme("colors.cream");
+  color: theme("colors.ink");
+}
+
+/* Offset anchor targets so the sticky navbar doesn't cover section headings */
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+@layer components {
+  /* A simple fluffy cloud made of stacked circles. Decorative only. */
+  .cloud {
+    @apply absolute rounded-full bg-white;
+  }
+
+  /* Reusable "chip" / tag pill used across the site */
+  .tag {
+    @apply inline-flex items-center rounded-full border border-sand bg-cream-deep px-3 py-1 text-sm font-semibold text-ink;
+  }
+}
+
+/* Be kind to people who prefer less motion: stop the looping animations. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-float-slow,
+  .animate-marquee,
+  .animate-walk {
+    animation: none !important;
+  }
+}
+
+@keyframes journey-scroll {
+  to { transform: translateX(-50%); }
+}
+.journey-track { animation: journey-scroll 80s linear infinite; }
+.journey-scroll:hover .journey-track,
+.journey-scroll:focus-within .journey-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .journey-track { animation: none; }
+  .journey-track > ol[aria-hidden="true"] { display: none; }
+}
