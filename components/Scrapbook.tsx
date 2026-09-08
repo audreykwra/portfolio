@@ -151,7 +151,7 @@ function LeftPage({
           {spread.title}
         </h3>
         <div
-          className={`mt-7 grid gap-4 md:min-h-0 md:flex-1 ${photos.length === 1 ? "grid-cols-1" : "grid-cols-2"}`}
+          className={`mt-7 grid gap-4 md:min-h-0 md:flex-1 md:[grid-template-rows:minmax(0,1fr)] ${photos.length === 1 ? "grid-cols-1" : "grid-cols-2"}`}
         >
           {photos.map((photo, photoIndex) => (
             <Photo
@@ -202,7 +202,7 @@ function RightPage({
         >
           {spread.title}
         </span>
-        <div className="mt-7 grid grid-cols-2 gap-4 md:min-h-0 md:flex-1">
+        <div className="mt-7 grid grid-cols-2 gap-4 md:min-h-0 md:flex-1 md:[grid-template-rows:minmax(0,1fr)]">
           {photos.map((photo, photoIndex) => (
             <Photo
               key={`${spread.title}-${photo.src}-${photoIndex}`}

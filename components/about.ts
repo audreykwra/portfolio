@@ -134,7 +134,7 @@ export const scrapbook: ScrapbookSpread[] = [
       {
         src: "/images/about/scrapbook/donuts.jpg",
         alt: "A box of donuts",
-        caption: "Always carve for glazed donuts!!",
+        caption: "Always crave for glazed donuts!!",
         page: "left",
         tilt: 2,
         tape: "sunshine",

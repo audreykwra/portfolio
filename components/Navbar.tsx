@@ -37,7 +37,7 @@ export default function Navbar() {
             UI/UX
           </Link>
           <a
-            href="https://drive.google.com/file/d/17DNUtdXIZMOuFwKe-PR3YepLaWdj8o2X/view?usp=sharing"
+            href="https://drive.google.com/file/d/1_Ug7l28p-eWJsrDuWPDy23WCY5QYrvDQ/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-full px-2 py-2 text-sm sm:px-4 sm:text-base font-bold text-ink transition-colors hover:bg-sky-soft"
