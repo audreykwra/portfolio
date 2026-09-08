@@ -16,11 +16,42 @@ const caveat = Caveat({
   display: "swap",
 });
 
+const siteTitle = "Audrey Kowara · UX/Product Designer";
+const siteDescription =
+  "Portfolio of Audrey Kowara — a UX/Product Designer combining research, product thinking, visual design, and front-end implementation.";
+
+// Social platforms fetch og:image over the public internet, so the tag has to
+// carry an absolute URL. Vercel exposes the production domain at build time;
+// set NEXT_PUBLIC_SITE_URL once a custom domain is attached.
+function resolveSiteUrl(): string {
+  if (process.env.NEXT_PUBLIC_SITE_URL) {
+    return process.env.NEXT_PUBLIC_SITE_URL;
+  }
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  }
+  return "http://localhost:3000";
+}
+
 // ── Edit your site's browser-tab title & description here ──
+// The link-preview image is app/opengraph-image.jpg, a capture of the homepage
+// hero. Next.js picks it up by filename, so it is not listed here.
 export const metadata: Metadata = {
-  title: "Audrey Kowara · UX/Product Designer",
-  description:
-    "Portfolio of Audrey Kowara — a UX/Product Designer combining research, product thinking, visual design, and front-end implementation.",
+  metadataBase: new URL(resolveSiteUrl()),
+  title: siteTitle,
+  description: siteDescription,
+  openGraph: {
+    type: "website",
+    siteName: "Audrey Kowara",
+    title: siteTitle,
+    description: siteDescription,
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+  },
 };
 
 export default function RootLayout({
