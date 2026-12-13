@@ -49,7 +49,7 @@ tailwind.config.ts  # colors, fonts, shadows (the design system)
 |---|---|---|
 | Your name / intro / hero buttons | `components/HeroSection.tsx` | the JSX text |
 | ID card name, role, tags, photo | `components/IDCard.tsx` | the `badge` object at the top |
-| Nav links / labels | `components/Navbar.tsx` | the `navLinks` array |
+| Nav links / labels | `components/Navbar.tsx` | the links inside `<nav>` |
 | Logo letters / brand name | `components/Navbar.tsx` | the brand `<Link>` (currently "AK") |
 | Work cards (titles, tags, buttons) | `components/WorkSection.tsx` | the `workCards` array |
 | Bio + skill tiles | `components/AboutSection.tsx` | the `bio` string and `skills` array |
@@ -64,10 +64,9 @@ tailwind.config.ts  # colors, fonts, shadows (the design system)
 2. In the component, search for the word **`swap`** — there's a comment showing the
    exact `<img>` tag to paste in place of the colored placeholder block.
 
-### Replacing the resume
+### Updating the Resume
 
-Replace `public/resume.pdf` with your real PDF (keep the same filename).
-The "Resume" nav link and footer link both point to `/resume.pdf` and open in a new tab.
+The navbar links to `/resume`. Edit the experience list in `app/resume/page.tsx`.
 
 ## Deploy to Vercel (free)
 
