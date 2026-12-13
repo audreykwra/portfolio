@@ -10,22 +10,12 @@ const experience = [
   {
     company: "ONTRAC Homeservice Marketing",
     location: "Grand Rapids, MI",
-    dates: "June 2026 – December 2026",
-    role: "Digital Marketing & Web Specialist",
+    dates: "July 2026 – present",
+    role: "Marketing Automation & Web Design Specialist",
     highlights: [
-      "Built, launched, and managed Meta lead-generation campaigns for multiple home service clients, owning audiences, ad copy, and offers such as 0% financing, and designed static ads in Adobe Illustrator and short-form promotional videos in Premiere Pro and CapCut",
-      "Created Lead Engine, a template of 20 automated lead workflows in GoHighLevel and Zapier with AI chat and voice follow-up, connected to Meta Conversions API tracking, raising one client’s booked appointments from 15% to 55% of leads in one month",
-      "Wrote SEO blog posts and service pages and designed 8+ client websites in Webflow on a reusable component library, shipping monthly updates and reporting website performance to clients",
-    ],
-  },
-  {
-    company: "Bloom Meadworks",
-    location: "Ann Arbor, MI",
-    dates: "September 2025 – December 2025",
-    role: "UX Associate & Email Marketing",
-    highlights: [
-      "Analyzed Mailchimp data for a 6,840-subscriber list, ran a 46-response customer survey and interviews, and audited 4 competitors to find what would turn site visitors into subscribers",
-      "Wrote and designed a sign-up pop-up, 10% first-purchase offer, and 3-email welcome series that led with the offer, since 97.8% of surveyed customers wanted deals in their first email",
+      "Map the end-to-end customer lead journey, from instant bridged calls and AI chatbot interactions to 30-day follow-ups and call outcome tracking, and build it into Lead Engine, a reusable system of 20 automated workflows in GoHighLevel and Zapier",
+      "Build API-integrated reporting dashboards that centralize campaign metrics and lead tracking across 17+ paid advertising campaigns and 9+ client accounts, turning complex data into clear visualizations",
+      "Design and develop 8+ subscription-based client websites in Webflow using a scalable design system and component library, and create SEO blogs plus ad visuals and videos in Adobe Illustrator and Premiere Pro",
     ],
   },
   {
@@ -34,8 +24,9 @@ const experience = [
     dates: "August 2025 – May 2026",
     role: "UX Researcher & Designer",
     highlights: [
-      "Analyzed 12 months of FullStory behavior data from 268 users to find where users dropped off, then validated the causes through surveys, interviews, and usability testing",
-      "Explained findings in plain language through clear reports and helped redesign the onboarding flow, cutting user errors by 62% and the help users needed by 53%",
+      "Led mixed-method research using FullStory analytics, interviews, surveys, and usability testing, synthesizing findings into key pain points across the onboarding experience",
+      "Redesigned the end-to-end onboarding journey in Figma, translating research insights into wireframes, user flows, and interface designs that simplified project setup, lab integration, and sitemap configuration",
+      "Iterated prototypes through repeated testing, reducing moderator assistance by 53% and user errors by 62% and achieving a System Usability Scale score of 77, above the industry benchmark of 68",
     ],
   },
   {
@@ -44,26 +35,27 @@ const experience = [
     dates: "September 2024 – May 2026",
     role: "UX & Visual Designer",
     highlights: [
-      "Shot, edited, and produced a NASA mid-year project update video and an end-of-year highlight reel in Adobe Premiere Pro",
-      "Managed the team’s Instagram and TikTok accounts, creating short-form video content for each platform",
+      "Designed mission-specific AR interfaces for the NASA SUITS Challenge, including EVA vitals, suit telemetry displays, and astronaut task lists for Pressurized Rover Vehicle operations",
+      "Collaborated cross-functionally with AR developers to prototype and implement immersive interfaces in Unity and ShapeXR",
+    ],
+  },
+  {
+    company: "UM School of Nursing",
+    location: "Ann Arbor, MI",
+    dates: "January 2025 – December 2025",
+    role: "UI/UX Designer & Front-End Developer",
+    highlights: [
+      "Designed the interface and style guide for a nurse practitioner mentorship app, ensuring WCAG accessibility compliance",
+      "Built iOS/Android features in React Native and Expo, and ran usability testing with 16 participants on a deployed iOS build, synthesizing feedback into product improvements",
     ],
   },
   {
     company: "PT. Steel Pipe Industry of Indonesia, Tbk.",
-    location: "Indonesia",
+    location: "Surabaya, East Java",
     dates: "July 2023 – September 2023",
     role: "Digital Marketing Intern",
     highlights: [
-      "Created promotional content for an industrial products manufacturer and launched its first Instagram Reel, reaching 1,000+ views",
-    ],
-  },
-  {
-    company: "De Anza Student Government",
-    location: "Cupertino, CA",
-    dates: "November 2022 – September 2023",
-    role: "Finance Committee Intern",
-    highlights: [
-      "Helped allocate a $1.1M annual budget and an $86K fee account, reviewing each funding request against its expected impact",
+      "Used SEMrush audience analysis to guide SEO/SEM strategy and designed social and promotional content, including the company’s first Instagram Reel, which earned 1,000+ views.",
     ],
   },
 ];
@@ -74,12 +66,9 @@ export default function ResumePage() {
       <Navbar />
       <main className="bg-cream text-ink">
         <div className="mx-auto max-w-4xl px-5 py-12 md:py-20">
-          <header className="mb-8 text-center">
-            <p className="font-hand text-3xl font-semibold text-chai">Resume</p>
-            <h1 className="mt-1 text-3xl font-extrabold md:text-4xl">
-              Professional Experience
-            </h1>
-          </header>
+          <h1 className="mb-8 text-center text-3xl font-extrabold text-chai md:text-4xl">
+            Resume
+          </h1>
           {experience.map(({ company, location, dates, role, highlights }) => (
             <section key={company} className="border-t border-sand py-8">
               <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-6">
