@@ -15,7 +15,7 @@ import type { TimelineStop } from "@/components/projects";
 
 // Desktop column count, keyed by how many stops there are. Tailwind only sees
 // class names it can find in the source, so these are spelled out rather than
-// built from a number (the same reason ProcessPoints.tsx spells out its own).
+// built from a number.
 const TIMELINE_COLUMNS: Record<number, string> = {
   2: "md:grid-cols-2",
   3: "md:grid-cols-3",

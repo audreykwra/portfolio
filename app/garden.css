@@ -1,6 +1,4 @@
-/* Secret Garden theme. Values are copied from garden-handoff/*.html, so change
-   them there and here together. Everything is scoped under .g (or .t for Home) because pages that
-   have not moved to the garden yet still use the Tailwind picnic styles. */
+/* Secret Garden theme. Home is scoped under .t and every other page under .g. */
 
 /* :where() keeps these as weak as the bare "a" rules in the reference, so the
    component colours below still win over them. */
@@ -11,14 +9,6 @@
 
 :where(.g) a:hover {
   color: #2F6F78;
-}
-
-/* The body turns on thin font smoothing for the picnic pages; the garden was
-   designed with the browser's normal, slightly heavier text. */
-.g,
-.t {
-  -webkit-font-smoothing: auto;
-  -moz-osx-font-smoothing: auto;
 }
 
 /* ── Shared: type, header, buttons, window, footer ── */
@@ -729,14 +719,13 @@ body:has(.t) {
   z-index: 10;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 18px 0 14px;
-  border-radius: 99px;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
   border: 1.5px solid currentColor;
   background: rgba(10,26,17,.72);
-  font-size: 16px;
-  font-weight: 600;
 }
 
 .t .snd:hover {
@@ -1486,13 +1475,6 @@ body:has(.g.project) {
   margin: 0;
 }
 
-.g.project .rose .nm {
-  font-family: var(--font-fraunces),serif;
-  font-size: 26px;
-  font-weight: 500;
-  margin-bottom: 10px;
-}
-
 .g.project .rose .in {
   font-size: 21px;
   max-width: 36em;
@@ -1503,29 +1485,58 @@ body:has(.g.project) {
   padding-top: 72px;
 }
 
-/* Every other project, on a row that scrolls sideways. */
-.g.project .others {
-  padding-bottom: 88px;
+/* The next project, changed by its arrows. */
+.g.project .next .nt,.g.project .next .nw {
+  display: grid;
 }
 
-.g.project .others .ot {
-  display: flex;
+.g.project .next .nt>h2,.g.project .next .nw>div {
+  grid-area: 1/1;
+}
+
+.g.project .next .nt {
+  align-items: end;
+}
+
+.g.project .next .nt>h2 {
+  visibility: hidden;
+}
+
+.g.project .next .nt>.on {
+  visibility: visible;
+}
+
+/* The outgoing picture stays until the new one has faded in over it, so the
+   stone frame never flickers. */
+.g.project .next .nw>div {
+  opacity: 0;
+  transition: opacity 0s .35s;
+}
+
+.g.project .next .nw>.on {
+  z-index: 1;
+  opacity: 1;
+  transition: opacity .35s;
+}
+
+.g.project .next .nw {
+  isolation: isolate;
+  width: 100%;
+  max-width: 560px;
+  justify-self: end;
+}
+
+.g.project .next .bts {
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
 }
 
-.g.project .others h2 {
-  font-size: 36px;
-  line-height: 1.1;
-}
-
-.g.project .others .ar {
+.g.project .next .ar {
   display: flex;
   gap: 10px;
+  margin-left: 8px;
 }
 
-.g.project .others button {
+.g.project .next button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1536,48 +1547,28 @@ body:has(.g.project) {
   box-shadow: inset 0 0 0 1.5px #17301F;
 }
 
-.g.project .others button:hover {
+.g.project .next button:hover {
   background: #17301F;
   color: #FFFBEF;
 }
 
-.g.project .others button:focus-visible {
+.g.project .next button:focus-visible {
   outline: 3px solid #2F6F78;
   outline-offset: 4px;
 }
 
-.g.project .others ul {
-  display: flex;
-  gap: 24px;
-  margin-top: 28px;
-  padding: 4px 4px 8px;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scrollbar-width: none;
+@media (max-width:900px) {
+  .g.project .next .nw {
+    justify-self: start;
+  }
 }
 
-.g.project .others li {
-  flex: none;
-  width: 300px;
-  scroll-snap-align: start;
-}
-
-.g.project .others li a {
-  display: block;
-  text-decoration: none;
-}
-
-.g.project .others h3 {
-  margin-top: 8px;
-  font-size: 26px;
-  line-height: 1.18;
-}
-
-.g.project .others .go {
-  margin-top: 6px;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 5px;
+/* Where all four buttons cannot share a line, the arrows start their own. */
+@media (max-width:510px),(min-width:901px) and (max-width:1130px) {
+  .g.project .next .ar {
+    width: 100%;
+    margin: 4px 0 0;
+  }
 }
 
 /* The password screen */
@@ -1646,22 +1637,8 @@ body:has(.g.project) {
   background: rgba(9,26,15,.62);
 }
 
-.g.project .hero.locked + .others {
+.g.project .hero.locked + .next {
   padding-top: 64px;
-}
-
-/* The chart, timeline and diagram components are shared Tailwind ones. Their
-   colours come from these theme values, so this block is all it takes to move
-   them into the garden. */
-.g.project {
-  --ink: 23 48 31;
-  --cream: 255 253 246;
-  --cream-deep: 246 247 235;
-  --sand: 200 208 194;
-  --chai: 191 47 120;
-  --chai-soft: 248 220 214;
-  --sunshine-soft: 243 205 190;
-  --sky-soft: 221 233 222;
 }
 
 .g .kit h4,
@@ -2036,15 +2013,6 @@ body:has(.g.project) {
   height: 56px;
   background: url("/images/garden/tools-shelf.webp") 0 0/100% 100%;
   filter: drop-shadow(0 14px 12px rgba(23,48,31,.25));
-}
-
-.g.about .vh {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 .g.about .stg {
@@ -2550,11 +2518,6 @@ body:has(.g.project) {
   align-items: flex-end;
   gap: 20px 40px;
   padding-bottom: 36px;
-}
-
-.g.resume .top .r {
-  font-size: 21px;
-  margin-top: 14px;
 }
 
 .g.resume .top .cn {

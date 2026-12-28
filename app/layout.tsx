@@ -1,23 +1,16 @@
 import type { Metadata } from "next";
-import { Nunito, Caveat, Fraunces, Hanken_Grotesk } from "next/font/google";
+import { Caveat, Fraunces, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 import "./garden.css";
 
-// Friendly, rounded body font + a handwritten font for playful accents.
-// Swap these for any Google font names you like.
-const nunito = Nunito({
-  subsets: ["latin"],
-  variable: "--font-nunito",
-  display: "swap",
-});
-
+// The handwritten dates on the About page.
 const caveat = Caveat({
   subsets: ["latin"],
   variable: "--font-caveat",
   display: "swap",
 });
 
-// The garden theme's display and body fonts. Fraunces needs its optical-size axis
+// The display and body fonts. Fraunces needs its optical-size axis
 // because the large headings rely on the finer display cut.
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -78,9 +71,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${nunito.variable} ${caveat.variable} ${fraunces.variable} ${hanken.variable}`}
+      className={`${caveat.variable} ${fraunces.variable} ${hanken.variable}`}
     >
-      <body className="font-sans antialiased">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

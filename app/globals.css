@@ -2,63 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Theme colours as "red green blue", so Tailwind can add opacity to them.
-   app/garden.css overrides these on the garden pages. */
+/* The case-study chart colours as "red green blue", so Tailwind can add opacity
+   to them. */
 :root {
-  --cream: 255 253 245;
-  --cream-deep: 255 247 232;
-  --ink: 31 31 31;
-  --sand: 232 220 200;
-  --chai: 232 153 92;
-  --chai-soft: 251 230 210;
-  --sunshine-soft: 255 239 194;
-  --sky-soft: 214 240 255;
+  --ink: 23 48 31;
+  --cream: 255 253 246;
+  --cream-deep: 246 247 235;
+  --sand: 200 208 194;
+  --chai: 191 47 120;
+  --chai-soft: 248 220 214;
+  --sunshine-soft: 243 205 190;
+  --sky-soft: 221 233 222;
 }
 
 html {
-  /* Smooth scrolling when nav links jump to a section */
+  /* Smooth scrolling when a link jumps to a section */
   scroll-behavior: smooth;
 }
 
-body {
-  background-color: rgb(var(--cream));
-  color: rgb(var(--ink));
-}
-
-/* Offset anchor targets so the sticky navbar doesn't cover section headings */
+/* Offset anchor targets so the fixed menu doesn't cover section headings */
 section[id] {
   scroll-margin-top: 96px;
-}
-
-@layer components {
-  /* A simple fluffy cloud made of stacked circles. Decorative only. */
-  .cloud {
-    @apply absolute rounded-full bg-white;
-  }
-
-  /* Reusable "chip" / tag pill used across the site */
-  .tag {
-    @apply inline-flex items-center rounded-full border border-sand bg-cream-deep px-3 py-1 text-sm font-semibold text-ink;
-  }
-}
-
-/* Be kind to people who prefer less motion: stop the looping animations. */
-@media (prefers-reduced-motion: reduce) {
-  .animate-float,
-  .animate-float-slow,
-  .animate-marquee,
-  .animate-walk {
-    animation: none !important;
-  }
-}
-
-@keyframes journey-scroll {
-  to { transform: translateX(-50%); }
-}
-.journey-track { animation: journey-scroll 80s linear infinite; }
-.journey-scroll:hover .journey-track,
-.journey-scroll:focus-within .journey-track { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) {
-  .journey-track { animation: none; }
-  .journey-track > ol[aria-hidden="true"] { display: none; }
 }

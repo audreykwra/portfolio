@@ -2,6 +2,8 @@
 // Two bushes cover the screen, the title rests on them and splits, the bushes
 // part, the garden door swings open and the headline arrives. Every timing,
 // easing and position is copied from the Stage class in garden-handoff/home.html.
+// Unlike the reference it does not loop: the intro plays once and the open door
+// stays. Without the intro, the page starts at that open door.
 
 export type HeroElements = {
   root: HTMLElement;
@@ -32,8 +34,7 @@ const BUSH_PART = 1500;
 // The title is resting on closed bushes here: the one moment the intro can wait
 // for the door frames without looking stuck halfway through a movement.
 const HOLD_FOR_DOOR = 2100;
-const LOOP_END = HERO_START + 14000;
-const LOOP_FADE = 700;
+const COVER_LIFT = 450;
 const HERO_SETTLED = 4350;
 const HERO_RESTING = 4400;
 const DOOR_FRAMES = 40;
@@ -42,9 +43,6 @@ const WALK_FRAMES_PER_SHEET = 16;
 const WALK_END = 2500;
 // Only reached if the Work page never opens; the hero then comes back.
 const WALK_GIVE_UP = 10000;
-
-const CONTROLS =
-  ".go:hover, .go:focus-visible, .dr:hover, .dr:focus-visible, .nav a:hover, .nav a:focus-visible";
 
 function clamp(value: number): number {
   return Math.max(0, Math.min(1, value));
@@ -120,6 +118,8 @@ export function startHeroStage(
   elements: HeroElements,
   onWalkedThrough: () => void,
   onTime: (time: number, bushesGone: number) => void,
+  playIntro: boolean,
+  onIntroSeen: () => void,
 ): HeroStage {
   const { root, cover } = elements;
   const scene = elements.sceneCanvas.getContext("2d");
@@ -129,6 +129,8 @@ export function startHeroStage(
   let running = false;
   let frameRequest = 0;
   let startedAt = 0;
+  let coveredAt = 0;
+  let introSeen = !playIntro;
   let walkStartedAt = 0;
   let walkedThrough = false;
   let bushes: ImageBitmap[] = [];
@@ -302,35 +304,20 @@ export function startHeroStage(
       onWalkedThrough();
     }
     if (time > WALK_GIVE_UP) {
-      play();
-      startedAt = performance.now() - HERO_START - HERO_RESTING;
+      showOpenDoor();
     }
   }
 
   function play() {
     startedAt = performance.now();
+    coveredAt = startedAt;
     walkStartedAt = 0;
     walkedThrough = false;
   }
 
-  // Waits while someone is on a control.
-  function loop(now: number) {
-    if (walkStartedAt) {
-      return;
-    }
-    const time = now - startedAt;
-    if (time < LOOP_END - LOOP_FADE) {
-      return;
-    }
-    if (root.querySelector(CONTROLS)) {
-      startedAt = now - LOOP_END + LOOP_FADE;
-      cover.style.opacity = "0";
-      return;
-    }
-    cover.style.opacity = String(ease(span(time, LOOP_END - LOOP_FADE, LOOP_END)));
-    if (time >= LOOP_END) {
-      play();
-    }
+  function showOpenDoor() {
+    play();
+    startedAt -= HERO_START + HERO_RESTING;
   }
 
   function tick(now: number) {
@@ -338,11 +325,15 @@ export function startHeroStage(
       return;
     }
     frameRequest = requestAnimationFrame(tick);
-    if (!doorFrames.length && now - startedAt > HOLD_FOR_DOOR) {
+    if (playIntro && !doorFrames.length && now - startedAt > HOLD_FOR_DOOR) {
       startedAt = now - HOLD_FOR_DOOR;
     }
     const time = now - startedAt;
-    cover.style.opacity = String(1 - span(time, 0, 450));
+    cover.style.opacity = String(1 - span(now - coveredAt, 0, COVER_LIFT));
+    if (!introSeen && time >= BUSH_END) {
+      introSeen = true;
+      onIntroSeen();
+    }
     onTime(time, BUSH_END);
     drawOpening(time);
     const heroTime = Math.max(0, time - HERO_START);
@@ -351,7 +342,6 @@ export function startHeroStage(
     } else {
       drawHero(heroTime);
     }
-    loop(now);
   }
 
   // Leaves the still picture and text exactly as the page was first served.
@@ -375,7 +365,38 @@ export function startHeroStage(
     });
   }
 
+  async function loadWalk() {
+    const [first, second] = await Promise.all([
+      loadImage("hero-walk-frames-1"),
+      loadImage("hero-walk-frames-2"),
+    ]);
+    if (!first || !second) {
+      release([first, second].filter((sheet): sheet is ImageBitmap => sheet !== null));
+      return;
+    }
+    const rest = WALK_FRAMES - WALK_FRAMES_PER_SHEET;
+    walkFrames = [
+      ...(await cutFrames(first, 4, WALK_FRAMES_PER_SHEET, 1120, 700)),
+      ...(await cutFrames(second, 4, rest, 1120, 700)),
+    ];
+    if (stopped) {
+      release(walkFrames);
+    }
+  }
+
   async function begin() {
+    if (!playIntro) {
+      if (!scene) {
+        showFinishedHero();
+        return;
+      }
+      // The still picture already shows the open door, so only the walk is loaded.
+      running = true;
+      showOpenDoor();
+      frameRequest = requestAnimationFrame(tick);
+      await loadWalk();
+      return;
+    }
     // Largest files last: bushes, then the door, then the walk.
     const twigs = await Promise.all([loadImage("bush-1"), loadImage("bush-2")]);
     const loaded = twigs.filter((twig): twig is ImageBitmap => twig !== null);
@@ -409,22 +430,7 @@ export function startHeroStage(
       return;
     }
 
-    const [first, second] = await Promise.all([
-      loadImage("hero-walk-frames-1"),
-      loadImage("hero-walk-frames-2"),
-    ]);
-    if (!first || !second) {
-      release([first, second].filter((sheet): sheet is ImageBitmap => sheet !== null));
-      return;
-    }
-    const rest = WALK_FRAMES - WALK_FRAMES_PER_SHEET;
-    walkFrames = [
-      ...(await cutFrames(first, 4, WALK_FRAMES_PER_SHEET, 1120, 700)),
-      ...(await cutFrames(second, 4, rest, 1120, 700)),
-    ];
-    if (stopped) {
-      release(walkFrames);
-    }
+    await loadWalk();
   }
 
   void begin();

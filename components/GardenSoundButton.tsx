@@ -98,13 +98,19 @@ export default function GardenSoundButton({
     label = "Turn Sound Off";
   }
   return (
-    <button type="button" className="snd" ref={buttonRef} onClick={toggle}>
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+    <button
+      type="button"
+      className="snd"
+      ref={buttonRef}
+      onClick={toggle}
+      aria-label={label}
+      title={label}
+    >
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
         <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" />
         {on && <path d="M15 9a4.2 4.2 0 0 1 0 6M17.6 6.4a8 8 0 0 1 0 11.2" />}
         {!on && <path d="m15.5 9.5 5 5m0-5-5 5" />}
       </svg>
-      {label}
     </button>
   );
 }

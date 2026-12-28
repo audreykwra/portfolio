@@ -1,10 +1,9 @@
 /* eslint-disable @next/next/no-img-element */
-import Link from "next/link";
 import type { ReactNode } from "react";
 import GardenHeader from "@/components/GardenHeader";
 import GardenMethod, { columnsFor } from "@/components/GardenMethod";
 import GardenResults from "@/components/GardenResults";
-import OtherProjects from "@/components/OtherProjects";
+import NextProject from "@/components/NextProject";
 import ProjectVideoSection from "@/components/ProjectVideoSection";
 import ProjectWindow from "@/components/ProjectWindow";
 import { pairedMethods } from "@/components/garden";
@@ -161,7 +160,6 @@ function Reflection({ section }: { section: ProcessSection }) {
   return (
     <section className="rose" id={section.id}>
       <div className="w">
-        <p className="nm">{section.label}</p>
         <h2>{lessons.subheading}</h2>
         {toList(section.intro).map((paragraph) => (
           <p className="in" key={paragraph}>
@@ -199,15 +197,12 @@ function Reflection({ section }: { section: ProcessSection }) {
   );
 }
 
+// Starts with the project that follows this one and wraps round to the first.
 export function otherProjects(currentSlug: string) {
-  return projects
-    .filter((project) => project.slug !== currentSlug)
-    .map(({ slug, title, category, imageAlt }) => ({
-      slug,
-      title,
-      category,
-      imageAlt,
-    }));
+  const position = projects.findIndex((project) => project.slug === currentSlug);
+  return [...projects.slice(position + 1), ...projects.slice(0, position)].map(
+    ({ slug, title, imageAlt }) => ({ slug, title, imageAlt }),
+  );
 }
 
 export default function GardenCaseStudy({ project }: { project: Project }) {
@@ -219,8 +214,6 @@ export default function GardenCaseStudy({ project }: { project: Project }) {
   const sections = getSections(project);
   const caseSections = sections.filter((section) => section.id !== "reflection");
   const reflection = sections.find((section) => section.id === "reflection");
-  const nextProject =
-    projects[(projects.indexOf(project) + 1) % projects.length];
 
   // Asterisks mark emphasis in the copy; the garden headline is one colour.
   const headline = (project.heroHeadline ?? project.title).replaceAll("*", "");
@@ -364,25 +357,7 @@ export default function GardenCaseStudy({ project }: { project: Project }) {
 
         {reflection && <Reflection section={reflection} />}
 
-        <div className="w next">
-          <div>
-            <h2>Next: {nextProject.title}</h2>
-            <div className="bts">
-              <Link className="btn" href={`/work/${nextProject.slug}`}>
-                See the Project
-              </Link>
-              <Link className="btn q" href="/work">
-                All Projects
-              </Link>
-            </div>
-          </div>
-          <ProjectWindow
-            slug={nextProject.slug}
-            alt={nextProject.imageAlt}
-            frame={2}
-          />
-        </div>
-        <OtherProjects projects={otherProjects(project.slug)} />
+        <NextProject projects={otherProjects(project.slug)} />
       </main>
     </>
   );

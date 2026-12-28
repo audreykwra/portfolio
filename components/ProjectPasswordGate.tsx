@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import GardenHeader from "@/components/GardenHeader";
-import OtherProjects, { type OtherProject } from "@/components/OtherProjects";
+import NextProject, { type OtherProject } from "@/components/NextProject";
 
 // ── A password in front of a case study ──
 // For work that is under NDA or otherwise not for open browsing. Until the
@@ -112,7 +112,7 @@ export default function ProjectPasswordGate({
           </form>
         </main>
       </section>
-      <OtherProjects projects={others} />
+      <NextProject projects={others} />
     </>
   );
 }

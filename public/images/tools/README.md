@@ -1,8 +1,7 @@
 # Tool logos
 
 One SVG per tool, named to match the `icon` path in
-`components/ToolsSection.tsx`. Each one floats above its picnic basket on the
-homepage.
+`components/garden.ts`. Each one sits on a flower on the About page.
 
 Until a file exists the basket still reads correctly: the name is always on the
 tag underneath, and the floating tile falls back to the tool's initials. So a

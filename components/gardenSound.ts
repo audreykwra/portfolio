@@ -8,7 +8,7 @@ export type GardenSound = {
   // visitor has clicked, tapped or pressed a key.
   play: () => Promise<boolean>;
   pause: () => void;
-  // Follows the intro, so the sound stays in step when the intro loops.
+  // Follows the intro, so the sound stays in step with the picture.
   follow: (time: number, bushesGone: number) => void;
   close: () => void;
 };
@@ -18,6 +18,7 @@ const NOISE_SECONDS = 4;
 const BUSHES_PART_AT = 2150;
 const BIRDS_FADE_IN = 1500;
 const FADE_OUT_MS = 350;
+const START_LIMIT_MS = 3000;
 
 // [when it plays in the intro (ms), pitch (Hz)]: a D major pentatonic rise, first
 // under the title and again as the bushes open.
@@ -236,10 +237,13 @@ export function createGardenSound(): GardenSound {
     async play() {
       window.clearTimeout(pauseTimer);
       const audio = context ?? build();
-      // A blocked resume() stays pending instead of failing, so don't wait on it.
+      // A blocked resume() stays pending instead of failing, so stop waiting at some
+      // point. Waking the speakers can take over half a second, though, and giving
+      // up before that made the first click look ignored.
       await Promise.race([
-        audio.resume(),
-        new Promise((resolve) => window.setTimeout(resolve, 250)),
+        // Leaving the page closes the audio, which rejects a resume still waiting.
+        audio.resume().catch(() => undefined),
+        new Promise((resolve) => window.setTimeout(resolve, START_LIMIT_MS)),
       ]);
       if (closed || audio.state !== "running") {
         return false;

@@ -1,48 +1,21 @@
 // ════════════════════════════════════════════════════════════════════
 //  EDIT YOUR PROJECTS HERE  ← this is the single source of truth
-//  Both the stacked cards (WorkSection.tsx) and the detail pages
-//  (app/work/[slug]/page.tsx → ProjectDetailBento.tsx) read from this array.
+//  The doors on /work and every project page read from this array.
 //
-//  • Order: top of this list = first/most recent card in the stack.
-//    Reorder the objects to reorder the cards.
-//  • accent: "blue" | "green" | "orange" | "yellow" | "red" | "cream"
-//            | "teal" | "pink" | "lavender" | "honey"
-//    (defines the card's colors — see the `accents` map in ProjectCard.tsx)
-//  • slug: the URL of the detail page, e.g. slug "pathpal" → /work/pathpal
-//  • role: shown as a chip with a person icon.
-//  • tools: each shown as its own chip.
-//  • image: drop a file in /public/images/projects/ and point to it. Until a
-//    file exists, a friendly placeholder is shown automatically (no broken icon).
-//  • cta: single card button label (links to /work/<slug>).
-//
-//  ── Detail-page (case study) copy lives on each project too: ──
-//  • overview / challenge / solution: the three text bento cards.
-//  • figmaUrl: the "View Figma File" button inside the Solution card.
-//    Use "#" until you have the real link.
+//  • Order: top of this list = first door on the wall.
+//  • slug: the URL of the project page, e.g. "pathpal" → /work/pathpal
+//  • description: the impact line on the sign under the door.
+//  • The picture on each door is set in components/garden.ts.
+//  • figmaUrl: the "View Figma File" button.
 // ════════════════════════════════════════════════════════════════════
-
-export type Accent =
-  | "blue"
-  | "red"
-  | "yellow"
-  | "green"
-  | "orange"
-  | "cream"
-  | "teal"
-  | "pink"
-  | "lavender"
-  | "honey";
 
 // ── A short bold heading + its explanation ──
 // The shape the case studies repeat everywhere: Key Findings, Key Insights,
 // Priority Legend, Final Solution, Validation Signals, Overall Design Phase,
-// and the "What I learn.." lessons. Rendered by ProcessPoints.tsx.
+// and the "What I learn.." lessons. Rendered by GardenMethod.tsx.
 export type ProcessPoint = {
   title: string; // bold heading, e.g. "Key actions were hard to discover"
   text: string; // the explanation underneath
-  // Icon name for the "features" layout, from the ICONS map in
-  // ProcessPoints.tsx (e.g. "sparkles", "shirt"). Ignored by other layouts.
-  icon?: string;
 };
 
 // ── One pictogram row: N of M figures filled in, beside its finding ──
@@ -153,8 +126,7 @@ export type TimelineStop = {
 };
 
 // ── A comparison table inside a case-study section ──
-// Rendered by ProcessTable.tsx: a real table on desktop, one card per row on
-// mobile. `columns[0]` names the row-header column (e.g. "Features"), and each
+// Rendered by GardenTable.tsx. `columns[0]` names the row-header column (e.g. "Features"), and each
 // row is [rowHeader, ...cells] in the same order as `columns`.
 // Cell text may contain "\n" to force a line break inside a cell.
 export type ProcessTable = {
@@ -257,7 +229,7 @@ export type SurveyPanel =
 // → optional points/table → supporting image + caption. Used to list multiple
 // methods inside one section (e.g. the Research section's many research methods).
 export type ResearchBlock = {
-  subheading: string; // orange kicker, e.g. "User Surveys"
+  subheading: string; // small heading, e.g. "User Surveys"
   description: string; // bold black takeaway
   intro?: string; // optional normal-text paragraph shown under the bold description
   bodyTitle?: string; // optional bold lead-in above bullets, e.g. "Survey Insights"
@@ -299,10 +271,6 @@ export type ResearchBlock = {
   pictograms?: PictogramStat[]; // "4 of 5 users …" ratios drawn as people icons
   pointsTitle?: string; // optional bold lead-in above the points
   points?: ProcessPoint[]; // heading + explanation cards
-  // "grid" = three across on desktop; "features" = compact icon cards, five
-  // across, for short feature lists that would otherwise stack forever.
-  pointsLayout?: "stack" | "grid" | "features";
-  pointsCollapsible?: boolean; // stack layout only: render as an accordion
   table?: ProcessTable; // optional comparison table
   survey?: SurveyPanel[]; // survey results drawn as animated charts
   // By default the table renders above the supporting image. Set this when the
@@ -312,32 +280,16 @@ export type ResearchBlock = {
   closingText?: string; // optional paragraph shown after the points/table
   image: string; // supporting image path (single image)
   imageAlt: string; // alt text
-  // How wide the single image renders. Defaults to "full". Use a smaller size
-  // for tall/portrait artwork that would otherwise dominate the page.
-  imageSize?: "full" | "medium" | "small";
   caption: string; // optional italic caption ("" to hide)
-  // Optional: several images with their own captions. When set, this is shown
-  // instead of the single `image`/`caption` above.
-  // `imagesLayout` "grid" (default) puts them side by side; "stack" gives each
-  // its own full-width row, for pairs whose proportions are too different to
-  // sit next to each other (e.g. a wide wireframe above a tall mockup).
-  // Per-image `size` narrows one row the way `imageSize` narrows a single image.
-  imagesLayout?: "grid" | "stack";
-  // Side-by-side only: the CSS ratio of the identical frame both images are
-  // centered in, e.g. "16 / 9" for wide boards or "4 / 5" for portrait screens.
-  // Defaults to "4 / 3". Pick the ratio closest to the pair's own shape so the
-  // artwork fills its frame with as little empty air around it as possible.
-  imageAspect?: string;
   images?: {
     src: string;
     alt: string;
     caption: string;
-    size?: "full" | "medium" | "small";
   }[];
 };
 
 // ── One "My Process" case-study section (Research / Design / Results / …) ──
-// Used by ProjectContentSections.tsx. A project can provide a `processSections`
+// Used by GardenCaseStudy.tsx. A project can provide a `processSections`
 // array for rich, editorial sections (orange subheading + bold description +
 // insights + image + caption). If omitted, the page falls back to the simple
 // research/design/results/reflection strings.
@@ -352,7 +304,7 @@ export type ProcessSection = {
   // Optional centered lead-in under the section title. Pass an array to render
   // several paragraphs instead of one.
   intro?: string | string[];
-  subheading: string; // orange kicker, e.g. "FullStory Analysis"
+  subheading: string; // small heading, e.g. "FullStory Analysis"
   description: string; // large bold takeaway
   insights: string[]; // bullet insights (can be empty)
   image: string; // supporting image path
@@ -386,7 +338,7 @@ export type ImpactHighlight = {
 // ── Custom "Results" achievement-board section ──
 // A richer layout than a normal process section: orange label + headline +
 // intro, a design-decisions checklist, an impact write-up, and metric badge
-// cards. Rendered by ResultsSection.tsx when a project sets `resultsSection`.
+// cards. Rendered by GardenResults.tsx when a project sets `resultsSection`.
 export type ResultsSectionData = {
   decisionsTitle: string; // checklist card title
   decisions: { title: string; description: string }[]; // checklist items
@@ -421,41 +373,22 @@ export type Project = {
   role: string; // shown as a chip with a person icon
   tools: string[]; // each shown as a chip with a tool icon
   // ── Detail-page metadata overrides (optional) ──
-  // The homepage cards (ProjectCard.tsx) always use the base category/role/
-  // duration/tools above, so the homepage never changes. The case-study hero
-  // (ProjectDetailBento.tsx) prefers these overrides when present, so a detail
-  // page can show fuller metadata without touching the homepage card copy.
+  // The signs on /work use the base category/role/duration above. The project
+  // page prefers these when present, so it can show fuller details.
   detailCategory?: string;
   detailRole?: string;
   detailDuration?: string;
   detailTools?: string[];
-  // Extra metadata row shown only by the editorial hero, e.g. "In-Vehicle ·
-  // Mobile". The bento intro has no row for it and ignores it.
+  // The "Where It Lives" row on the project page, e.g. "In-Vehicle & Mobile".
   detailPlatform?: string;
-  image: string; // e.g. "/images/projects/pathpal.png"
   imageAlt: string; // alt text for the image
-  // ── Detail-page hero cover (optional) ──
-  // Shown on the case-study page between the title and the bento grid, at the
-  // image's natural ratio. Omit it and the hero simply goes title → bento, so
-  // projects without a cover are unaffected.
-  heroImage?: string; // e.g. "/images/projects/sampleserve/cover.png"
-  heroImageAlt?: string; // alt text for the hero cover
   slug: string; // detail page route → /work/<slug>
-  cta: string; // single card button label, e.g. "View Project"
-  accent: Accent;
   // ── Detail-page case-study copy ──
-  overview: string; // "Project Overview" bento card
-  challenge: string; // "Challenge" bento card
-  solution: string; // "Solution" bento card
+  overview: string; // opening paragraph
+  challenge: string; // "Challenge" text
+  solution: string; // "Solution" text
   figmaUrl: string; // "View Figma File" button (use "#" until you have it)
-  // ── Case-study intro layout (optional) ──
-  // "bento" (default, and what every project gets when this is omitted) is the
-  // pastel card grid in ProjectDetailBento.tsx. "editorial" is the wider
-  // layout in ProjectHeroEditorial.tsx: a metadata card beside a display
-  // headline and the cover, with Problem and Solution as a numbered pair
-  // underneath. Both read the same copy fields, so switching costs nothing.
-  heroLayout?: "bento" | "editorial";
-  // Editorial hero only: the display headline above the overview. Wrap words
+  // The display headline above the overview. Wrap words
   // in *asterisks* to set them in the accent color. Omit it and the project's
   // name is used instead.
   heroHeadline?: string;
@@ -501,17 +434,11 @@ export const projects: Project[] = [
       "Takes the planning load off long-distance drivers, with well-timed break reminders, smart stops, and trip planning that passengers can share.",
     role: "Customer Experience Designer",
     tools: ["Figma"],
-    // Detail-page metadata (per brief) — homepage card keeps the fields above.
+    // Detail-page metadata (per brief) — the sign on /work keeps the fields above.
     detailCategory: "Automotive UX",
     detailPlatform: "In-Vehicle & Mobile",
-    image: "/images/projects/pathpal.png",
     imageAlt: "PathPal project preview",
-    heroImage: "/images/projects/pathpal/cover.png",
-    heroImageAlt:
-      "PathPal cover, showing the PathPal wordmark in green with a yellow sunburst and colored road-trip shapes",
     slug: "pathpal",
-    cta: "View Project",
-    accent: "teal",
     overview:
       "PathPal is an in-vehicle trip planning and driver assistance platform designed to make long-distance road trips safer, less stressful, and more enjoyable. The concept helps drivers manage fatigue, coordinate group travel, and automate trip planning through intelligent route recommendations and proactive driving assistance.",
     challenge:
@@ -520,7 +447,6 @@ export const projects: Project[] = [
       "Our team designed PathPal, a driver companion platform that combines smart trip planning, fatigue awareness, collaborative travel features, and automated stop recommendations into one seamless experience. By reducing cognitive load and simplifying trip management, the platform helps drivers stay safer while making road trips more enjoyable.",
     figmaUrl:
       "https://www.figma.com/slides/QncqObr5R5QiGXCt7MtJEt/Final-CX-Automotive?node-id=1-256&t=qEdnMuGsqhD7xgys-0",
-    heroLayout: "editorial",
     heroHeadline:
       "Long trips ask the driver to *plan*, *pace*, and drive at once. PathPal handles the first two.",
     heroProblem:
@@ -620,7 +546,6 @@ export const projects: Project[] = [
               "To represent the long-distance driver the platform is designed for.",
             image: "/images/projects/pathpal/persona.png",
             imageAlt: "User persona for a long-distance driver",
-            imageSize: "medium",
             caption: "User persona for a long-distance driver.",
           },
           {
@@ -630,7 +555,6 @@ export const projects: Project[] = [
             image: "/images/projects/pathpal/journey-map.png",
             imageAlt:
               "Journey map of the end-to-end long-distance travel experience",
-            imageSize: "medium",
             caption:
               "Journey map of the end-to-end travel experience, used to uncover unmet driver needs.",
           },
@@ -638,7 +562,6 @@ export const projects: Project[] = [
             subheading: "Key Insights",
             description:
               "Three insights defined where existing navigation tools left drivers unsupported.",
-            pointsCollapsible: true,
             points: [
               {
                 title: "Driver Workload",
@@ -696,8 +619,6 @@ export const projects: Project[] = [
             subheading: "High-Fidelity Prototype",
             description:
               "Designed responsive interfaces for both the in-vehicle dashboard and companion mobile application, enabling seamless interaction before and during trips.",
-            // Both boards are 16:9 exports, so they fill their shared frame.
-            imageAspect: "16 / 9",
             images: [
               {
                 src: "/images/projects/pathpal/hifi-prototype.png",
@@ -742,25 +663,20 @@ export const projects: Project[] = [
             subheading: "Final Solution",
             description:
               "Four capabilities make up the PathPal driving companion.",
-            pointsLayout: "features",
             points: [
               {
-                icon: "route",
                 title: "Smart Trip Planning",
                 text: "Drivers can create, organize, and manage road trips with automated recommendations for routes, rest stops, fuel, and food based on travel conditions.",
               },
               {
-                icon: "coffee",
                 title: "Fatigue Awareness",
                 text: "The platform proactively recommends breaks based on trip duration and driving patterns, helping reduce fatigue and improve driver safety.",
               },
               {
-                icon: "users",
                 title: "Collaborative Travel",
                 text: "Passengers can participate by suggesting destinations, coordinating stops, and sharing trip information, reducing the planning burden placed solely on the driver.",
               },
               {
-                icon: "gauge",
                 title: "Driver-Centered Dashboard",
                 text: "A clean, glanceable interface prioritizes essential driving information while surfacing recommendations at appropriate moments to minimize distraction.",
               },
@@ -786,7 +702,6 @@ export const projects: Project[] = [
             subheading: "What I Learned",
             description:
               "Three lessons from designing a driver companion for long-distance travel.",
-            pointsCollapsible: true,
             points: [
               {
                 title: "Function Has to Be Weighed Against Cognitive Load",
@@ -844,20 +759,14 @@ export const projects: Project[] = [
       "A styling app with a digital wardrobe that 4 of 5 testers called a must-have. 3 of 5 said they would use it a couple of times per week.",
     role: "Product Designer",
     tools: ["Figma"],
-    // Detail-page metadata (from the PDF) — homepage card keeps the fields above.
+    // Detail-page metadata (from the PDF) — the sign on /work keeps the fields above.
     detailCategory: "Fashion Technology",
     detailRole: "Product Designer (Team Project)",
     detailDuration: "April 2026",
     detailTools: ["Figma", "FigJam"],
     detailPlatform: "Mobile App",
-    image: "/images/projects/styld.png",
     imageAlt: "STYLD project preview",
-    heroImage: "/images/projects/styld/cover.png",
-    heroImageAlt:
-      "STYLD cover, showing two phone screens with an AI Stylist outfit suggestion, mood picker, and a 3D virtual try-on",
     slug: "styld",
-    cta: "View Project",
-    accent: "pink",
     overview:
       "STYLD is a personalized fashion styling platform that brings AI styling recommendations, a digital wardrobe, 3D virtual try-on, and social feedback into one experience, helping users cut decision fatigue and shop online with more confidence.",
     challenge:
@@ -866,7 +775,6 @@ export const projects: Project[] = [
       "Our team designed STYLD, a fashion styling platform that brings outfit planning, virtual try-on, wardrobe management, and social feedback into one experience. Users can visualize outfits on a 3D avatar, receive AI-powered personalized styling recommendations, test how new items work with their existing wardrobe, and get feedback from friends before making decisions.",
     figmaUrl:
       "https://www.figma.com/design/ivQ69Jsb0CfqVXBvxgF5GD/P3-Experiments---Prototypes?node-id=712-432&t=0hEzusAFWSJSPEfd-1",
-    heroLayout: "editorial",
     heroHeadline:
       "Shoppers *guess* at fit and *jump* between apps to style one outfit. STYLD holds it all in one place.",
     heroProblem:
@@ -1001,32 +909,26 @@ export const projects: Project[] = [
             subheading: "Design & Prototype",
             description:
               "The prototype brought together the core STYLD experience.",
-            pointsLayout: "features",
             points: [
               {
                 title: "AI-Powered Personalized Styling",
                 text: "Personalized outfit recommendations help users discover combinations based on their wardrobe, preferences, occasion, trends, and other contextual factors.",
-                icon: "sparkles",
               },
               {
                 title: "Digital Wardrobe",
                 text: "Users can organize and keep track of their existing clothing, helping them better understand what they already own and discover new combinations.",
-                icon: "shirt",
               },
               {
                 title: "3D Virtual Try-On",
                 text: "Users can visualize clothing and outfit combinations on a personalized avatar before deciding what to wear or purchase.",
-                icon: "person-standing",
               },
               {
                 title: "Outfit Creation & Saving",
                 text: "Users can create combinations, save favorite outfits, and revisit them when planning what to wear.",
-                icon: "bookmark",
               },
               {
                 title: "Social Feedback",
                 text: "Users can share outfit options and receive feedback from friends, adding another source of confidence when making styling decisions.",
-                icon: "message-circle",
               },
             ],
             image: "/images/projects/styld/hifi-prototype.png",
@@ -1066,7 +968,6 @@ export const projects: Project[] = [
             subheading: "Key Findings",
             description:
               "Six findings explained why getting dressed and shopping online both felt harder than they should.",
-            pointsCollapsible: true,
             points: [
               {
                 title:
@@ -1203,7 +1104,6 @@ export const projects: Project[] = [
             subheading: "What I learn..",
             description:
               "Four lessons from taking a multi-feature fashion platform from strategy through testing.",
-            pointsCollapsible: true,
             points: [
               {
                 title:
@@ -1297,18 +1197,12 @@ export const projects: Project[] = [
       "Redesigned a B2B SaaS onboarding that cut user errors by 62% and the assistance users needed by 53%, with a usability (SUS) score of 77.",
     role: "UX Researcher & Designer",
     tools: ["FullStory", "Figma", "FigJam"],
-    // Detail-page metadata (per brief) — homepage card keeps the fields above.
+    // Detail-page metadata (per brief) — the sign on /work keeps the fields above.
     detailRole: "UX Designer & Researcher (Team Collaboration)",
     detailTools: ["Figma"],
     detailPlatform: "Web Platform",
-    image: "/images/projects/sampleserve.png",
     imageAlt: "SampleServe project preview",
-    heroImage: "/images/projects/sampleserve/cover.png",
-    heroImageAlt:
-      "SampleServe cover — “Streamlining Environmental Project Onboarding: Simplifying SampleServe’s UX for Critical Compliance” shown across desktop screens of the Project Management Tool",
     slug: "sampleserve",
-    cta: "View Project",
-    accent: "blue",
     overview:
       "SampleServe is a cloud-based environmental project management platform. Our capstone team redesigned the onboarding experience of its Project Management Tool so new users can complete setup independently, with less confusion and less reliance on support.",
     challenge:
@@ -1317,7 +1211,6 @@ export const projects: Project[] = [
       "We redesigned the onboarding experience into a structured and guided workflow that helps users progress through project setup independently. The redesign introduced a simplified navigation system, onboarding progress tracking, contextual guidance, dashboard-based information architecture, improved visual hierarchy, and a consistent design system. Together, these improvements transformed onboarding from a fragmented process into a guided experience that reduces confusion and reliance on external support.",
     figmaUrl:
       "https://www.figma.com/design/jfg5Z57PhnPgQJo4aTvH6z/SampleServe-Design-Phase?node-id=1573-4212&t=pE2v5ZyOHpQKzw1q-1",
-    heroLayout: "editorial",
     heroHeadline:
       "Setup asked new users to *find* their own way, so they called support. The redesign *guides* them through it.",
     heroProblem:
@@ -1508,7 +1401,6 @@ export const projects: Project[] = [
             subheading: "Key Findings",
             description:
               "Three themes explained why users could not complete onboarding on their own.",
-            pointsCollapsible: true,
             points: [
               {
                 title: "Key Actions Were Hard to Discover",
@@ -1607,7 +1499,6 @@ export const projects: Project[] = [
                 text: "After usability testing, we refined labels, strengthened visual hierarchy, added clearer progress indicators, and made key actions like project creation, lab linking, and site setup easier to find.",
               },
             ],
-            pointsLayout: "grid",
             image: "",
             imageAlt: "",
             caption: "",
@@ -1644,7 +1535,6 @@ export const projects: Project[] = [
             subheading: "What I learn..",
             description:
               "Three lessons from redesigning onboarding for a complex enterprise workflow.",
-            pointsCollapsible: true,
             points: [
               {
                 title: "Guidance Matters Most",
@@ -1767,7 +1657,7 @@ export const projects: Project[] = [
       "Gives new nurse practitioners a mentor in their pocket, through an iOS and Android app that connects them with experienced peers.",
     role: "UI/UX Designer, Front-End Developer",
     tools: ["Figma", "React Native", "JSON", "Expo"],
-    // Detail-page metadata (per brief) — homepage card keeps the fields above.
+    // Detail-page metadata (per brief) — the sign on /work keeps the fields above.
     detailCategory: "Healthcare Mentorship Platform",
     detailRole:
       "UI/UX Designer & Front-End Developer, 6-Person Team, Sponsored by the U-M School of Nursing",
@@ -1781,14 +1671,8 @@ export const projects: Project[] = [
       "Node.js",
       "Contentful",
     ],
-    image: "/images/projects/npcompanion.png",
     imageAlt: "NPCompanion project preview",
-    heroImage: "/images/projects/npcompanion/cover.png",
-    heroImageAlt:
-      "NP Companion cover — U-M School of Nursing, a digital platform for mentoring new nurse practitioners, shown beside a nurse practitioner using her phone",
     slug: "npcompanion",
-    cta: "View Project",
-    accent: "green",
     overview:
       "NP Companion™ is a peer-mentorship platform designed to support nurse practitioners as they transition into clinical practice. Built with the U-M School of Nursing, the app connects NPs with peers, professional resources, and tools that support their development over time.",
     challenge:
@@ -1797,7 +1681,6 @@ export const projects: Project[] = [
       "We designed and developed a cross-platform mentorship app centered around peer matching, messaging, NP Journey resources, professional profiles, and certification tracking. A familiar swipe-based matching experience lowered the barrier to finding support, while the broader product encouraged ongoing professional connection and development.",
     figmaUrl:
       "https://www.figma.com/design/dwNMmgIaTIxWXzJaW6PMyc/NP-Companion?node-id=4-3855&p=f&t=oZBOXhEGwWNAjRQk-0",
-    heroLayout: "editorial",
     heroHeadline:
       "New nurse practitioners start alone. NP Companion™ makes finding a *peer mentor* feel as familiar as a *swipe*.",
     heroProblem:
@@ -1992,25 +1875,20 @@ export const projects: Project[] = [
             subheading: "The Core Screens",
             description:
               "Four areas carried the experience around matching: where users landed, what they could return to, what they tracked, and how they presented themselves.",
-            pointsLayout: "features",
             points: [
               {
-                icon: "house",
                 title: "Home Page",
                 text: "The homepage evolved from a navigation screen into an engagement hub, surfacing unread messages, NP Journey shortcuts, matching actions, new matches, and certification information. Instead of asking users to remember where everything lived, it encouraged them to continue conversations and return to relevant parts of the product.",
               },
               {
-                icon: "route",
                 title: "NP Journey",
                 text: "Not every user would immediately need a mentor, so the NP Journey organized resources around the stages of the NP transition. Its content was managed through Contentful, letting the School of Nursing update educational material without modifying the application’s code, which made NP Companion a resource users could return to rather than only a matching app.",
               },
               {
-                icon: "award",
                 title: "Certificate Tracker",
                 text: "Grown directly from user feedback, the tracker lets users record professional certifications, see expiration information, add and update certificates, and keep important requirements visible. Testers called it a potential game changer, and it stayed among the most praised parts of the product through the four-week deployment.",
               },
               {
-                icon: "user-round",
                 title: "Profile Page",
                 text: "The profile became increasingly important as the matching model evolved, communicating experience, specialties, certification, practice setting, and personal context. Testing led us to add clearer profile access and a profile-preview step during registration, so users could understand how others would see them before publishing.",
               },
@@ -2028,7 +1906,6 @@ export const projects: Project[] = [
             bodyText:
               "Accessibility requirements also considered WCAG 2.1 Level AA, including areas such as contrast, labels, and understandable interaction patterns.",
             image: "/images/projects/npcompanion/design-system.png",
-            imageSize: "medium",
             imageAlt:
               "The NP Companion style guide, showing the color palette with hex values, the Poppins and Nunito type scale, button and toggle states, and the icon set",
             caption:
@@ -2337,7 +2214,6 @@ export const projects: Project[] = [
             subheading: "What I Learned",
             description:
               "Five lessons from designing and shipping a mentorship product for healthcare.",
-            pointsCollapsible: true,
             points: [
               {
                 title: "Familiar Interactions Still Need Context",
@@ -2491,14 +2367,8 @@ export const projects: Project[] = [
     role: "Product Designer",
     tools: ["Figma"],
     detailPlatform: "Mobile App",
-    image: "/images/projects/eventra.png",
     imageAlt: "Eventra project preview",
-    heroImage: "/images/projects/eventra/cover.png",
-    heroImageAlt:
-      "Eventra cover, showing two phone screens with a Soon Attending Events feed, messages, and a browsable event list",
     slug: "eventra",
-    cta: "View Project",
-    accent: "lavender",
     overview:
       "Eventra is a local event app that helps newcomers explore their city with ease. It brings event discovery, group connections, and photo sharing into one clean interface, making it easier to find things to do, meet people, and feel at home.",
     challenge:
@@ -2507,7 +2377,6 @@ export const projects: Project[] = [
       "I designed Eventra, a mobile-first event discovery and planning app tailored to newcomers navigating new cities or campuses. Eventra allows users to browse curated events based on interests, filter by location, time, and category, and save or register for events directly. With a clean, community-friendly interface and thoughtful onboarding, Eventra fosters connection, belonging, and ease of access to social and professional opportunities.",
     figmaUrl:
       "https://www.figma.com/design/PLVr9jEdPq9b8vaF6I009C/Eventra?node-id=288-2325&t=a0vey5OHOuxg5web-1",
-    heroLayout: "editorial",
     heroHeadline:
       "Moving somewhere new means missing everything worth *going* to. Eventra puts the city in one *feed*.",
     heroProblem:
@@ -2678,7 +2547,6 @@ export const projects: Project[] = [
             subheading: "Key Findings",
             description:
               "Three findings shaped what Eventra needed to solve for newcomers.",
-            pointsCollapsible: true,
             points: [
               {
                 title: "Limited Discoverability of Events",
@@ -2737,8 +2605,6 @@ export const projects: Project[] = [
             image: "/images/projects/eventra/wireframes.png",
             imageAlt:
               "Mid-fidelity wireframes defining layout, interaction flow, and component behavior",
-            // Tall portrait board — narrowed so it doesn't dominate the section.
-            imageSize: "medium",
             caption: "",
           },
           {
@@ -2794,7 +2660,6 @@ export const projects: Project[] = [
                 text: "After my advisor's critique, I used a WCAG contrast checker to adjust button colors to a darker purple-blue, standardized icon style across screens, and updated group cards to display member count + category for faster scanning.",
               },
             ],
-            pointsLayout: "grid",
             image: "",
             imageAlt: "",
             caption: "",
@@ -2824,7 +2689,6 @@ export const projects: Project[] = [
           {
             subheading: "What I learn..",
             description: "Key takeaways from the project",
-            pointsCollapsible: true,
             points: [
               {
                 title: "Discoverability Is Emotional, Not Just Logical",
@@ -2903,20 +2767,14 @@ export const projects: Project[] = [
       "Gave a local meadery a complete email sign-up and welcome system, led by the deals and discounts 97.8% of people surveyed wanted.",
     role: "UX Designer",
     tools: ["Figma", "User Interviews", "Surveys", "Mailchimp"],
-    // Detail-page metadata (from the BLOM deck) — homepage card keeps the
+    // Detail-page metadata (from the BLOM deck) — the sign on /work keeps the
     // fields above.
     detailCategory: "Email Marketing & Onboarding",
     detailRole: "UX Designer & Researcher (Team Client-based Project)",
     detailTools: ["Figma", "Mailchimp"],
     detailPlatform: "Email & Web",
-    image: "/images/projects/bloom-meadworks.png",
     imageAlt: "Bloom Meadworks project preview",
-    heroImage: "/images/projects/bloom-meadworks/cover.png",
-    heroImageAlt:
-      "BLOM Mead + Cider cover, showing the brand logo with a bee, wheat, and honeycomb above the BLOM Mead + Cider wordmark",
     slug: "bloom-meadworks",
-    cta: "View Project",
-    accent: "honey",
     overview:
       "Bløm Mead + Cider is an Ann Arbor mead and cider company built on locally sourced ingredients and community. Our team strengthened its owned marketing by redesigning how customers discover, join, and engage with its email list.",
     challenge:
@@ -2925,7 +2783,6 @@ export const projects: Project[] = [
       "Our team redesigned Bløm's email onboarding experience around two key touchpoints: email capture and the welcome series. We designed a delayed email pop-up and persistent embedded form to give users multiple, low-friction opportunities to subscribe. We also created a three-email welcome series that gradually introduces subscribers to Bløm through its brand story, products, incentives, events, and community. The system was designed to increase sign-ups and engagement while maintaining Bløm's friendly, community-driven brand identity.",
     figmaUrl:
       "https://www.figma.com/design/PV8XldCZ9PHmMkqWpAxhb9/MOUX-Design?node-id=212-61&t=MzHAqOQxTSELrval-1",
-    heroLayout: "editorial",
     heroHeadline:
       "Bløm’s audience lived on *social*, not on a list it *owns*. The email experience changes that.",
     heroProblem:
@@ -3240,30 +3097,24 @@ export const projects: Project[] = [
               },
             ],
             pointsTitle: "What Customers Want",
-            pointsLayout: "features",
             points: [
               {
-                icon: "tag",
                 title: "The Offer First",
                 text: "97.8% named deals and discounts as the content worth receiving, ahead of products, events, and the brand story.",
               },
               {
-                icon: "gift",
                 title: "A Reason To Hand Over An Email",
                 text: "An incentive moved 50% toward subscribing. Without one, the ask reads as an interruption with nothing behind it.",
               },
               {
-                icon: "clock",
                 title: "Room To Browse First",
                 text: "52.2% close a pop-up that arrives too soon, so email capture had to follow the visit rather than open it.",
               },
               {
-                icon: "pen-line",
                 title: "One Field, Not Five",
                 text: "56.5% close pop-ups that ask for too much. An email address is the only thing worth asking for at that moment.",
               },
               {
-                icon: "mail",
                 title: "Three To Four Emails, Two Weeks",
                 text: "Short, clean, value-first messages with one clear call to action each, at a pace that does not wear out its welcome.",
               },
@@ -3278,7 +3129,6 @@ export const projects: Project[] = [
               "Explored deeper motivations and emotions surrounding email sign-ups, including trust, value, tone, frequency, and common annoyance triggers.",
             bodyText:
               "We then synthesized those findings into recurring themes around content clarity, visual design, brand voice, personalization, frequency, trust, pop-up timing, placement, and user frustration, mapping the email series and the pop-up separately.",
-            imageAspect: "1 / 1",
             images: [
               {
                 src: "/images/projects/bloom-meadworks/affinity-email.jpg",
@@ -3299,7 +3149,6 @@ export const projects: Project[] = [
             subheading: "Key Findings",
             description:
               "Three findings shaped what the email onboarding experience had to get right.",
-            pointsCollapsible: true,
             points: [
               {
                 title: "Incentives Drive Sign-Ups",
@@ -3351,7 +3200,6 @@ export const projects: Project[] = [
               "Wireframed both touchpoints before visual design: the three-email welcome series and the delayed email capture pop-up.",
             bodyText:
               "Working in low fidelity kept the focus on structure, so we could settle content order, form length, and where the embedded form sat on the site before committing to visuals.",
-            imageAspect: "16 / 9",
             images: [
               {
                 src: "/images/projects/bloom-meadworks/email-wireframe.png",
@@ -3373,9 +3221,6 @@ export const projects: Project[] = [
             subheading: "Iteration & Refinement",
             description:
               "Refined messaging, visual hierarchy, timing, content structure, and brand consistency based on research findings and team feedback.",
-            // Both high-fidelity boards are tall portraits, so the shared frame
-            // is portrait too and neither loses much height to letterboxing.
-            imageAspect: "4 / 5",
             images: [
               {
                 src: "/images/projects/bloom-meadworks/email-hifi.png",
@@ -3412,7 +3257,6 @@ export const projects: Project[] = [
                 text: "Instead of relying on one aggressive email capture moment, we created multiple opportunities for users to subscribe. The pop-up appears after 5 seconds of browsing, while the embedded form remains available at the bottom of the website for users who prefer to subscribe on their own terms.",
               },
             ],
-            pointsLayout: "grid",
             image: "",
             imageAlt: "",
             caption: "",
@@ -3443,7 +3287,6 @@ export const projects: Project[] = [
             subheading: "What I learn..",
             description:
               "Three lessons from designing an email onboarding system for a client.",
-            pointsCollapsible: true,
             points: [
               {
                 title: "Conversion and User Experience Need to Work Together",
@@ -3548,14 +3391,8 @@ export const projects: Project[] = [
     role: "UX/UI Designer (Individual)",
     tools: ["Figma"],
     detailPlatform: "Mobile App",
-    image: "/images/projects/prepmate.png",
     imageAlt: "PrepMate project preview",
-    heroImage: "/images/projects/prepmate/cover.png",
-    heroImageAlt:
-      "PrepMate cover — two phone screens showing the daily cooking home screen and a Pad Kra Pao recipe with nutrition, servings, and instructions",
     slug: "prepmate",
-    cta: "View Project",
-    accent: "yellow",
     overview:
       "PrepMate is a meal planning app that helps busy college students cook smarter, not harder. It simplifies weekly prep through personalized scheduling, recipe discovery, and auto-generated grocery lists, so eating well takes less time and money.",
     challenge:
@@ -3564,7 +3401,6 @@ export const projects: Project[] = [
       "I designed PrepMate, an app that streamlines meal planning for busy students through smart scheduling, personalized recipe recommendations, recipe exploration, auto-generated grocery lists, and in-app grocery checkout integrated with third-party supermarkets. The app encourages healthier habits by combining intuitive planning tools and engaging recipe discovery, all within a clean, motivating, and user-friendly interface.",
     figmaUrl:
       "https://www.figma.com/design/hRwIsqxEav5FYKiyKAkQqg/PrepMate?node-id=1-6033&t=wioMwiNGuNYh2Vuf-1",
-    heroLayout: "editorial",
     heroHeadline:
       "Between classes and a tight budget, students *default* to takeout. PrepMate *plans* the week instead.",
     heroProblem:
@@ -3617,7 +3453,6 @@ export const projects: Project[] = [
             subheading: "Persona Development",
             description:
               "To capture key user segments like busy students and student-athletes, highlighting their distinct goals and constraints.",
-            imageAspect: "4 / 5",
             images: [
               {
                 src: "/images/projects/prepmate/persona-1.png",
@@ -3648,7 +3483,6 @@ export const projects: Project[] = [
             subheading: "Key Findings",
             description:
               "Three themes shaped what PrepMate needed to solve for students.",
-            pointsCollapsible: true,
             points: [
               {
                 title: "Time Management",
@@ -3698,9 +3532,6 @@ export const projects: Project[] = [
             image: "/images/projects/prepmate/sketches.png",
             imageAlt:
               "Sketches exploring the homepage, weekly schedule, and recipe detail layouts",
-            // Tall board, and the file is only 892px wide — narrowed so it
-            // stays crisp instead of being upscaled to the full column.
-            imageSize: "medium",
             caption: "",
           },
           {
@@ -3755,7 +3586,6 @@ export const projects: Project[] = [
             subheading: "What I learn..",
             description:
               "Two lessons from designing a meal planning app around real student routines.",
-            pointsCollapsible: true,
             points: [
               {
                 title: "User Needs Go Beyond Functionality",
@@ -3834,17 +3664,11 @@ export const projects: Project[] = [
       "Gave a South Asian café its own mobile ordering app, with built-in drink customization that all 3 testers praised.",
     role: "UI/UX Designer",
     tools: ["Figma", "UserTesting"],
-    // Detail-page metadata (per brief) — homepage card keeps the fields above.
+    // Detail-page metadata (per brief) — the sign on /work keeps the fields above.
     detailRole: "UI/UX Designer (Individual)",
     detailPlatform: "Mobile Ordering",
-    image: "/images/projects/cups-n-chai.png",
     imageAlt: "Cups N Chai project preview",
-    heroImage: "/images/projects/cups-n-chai/cover.png",
-    heroImageAlt:
-      "Cups N Chai cover — two phone screens showing the rewards home screen with a fall promotion and a chai product detail page",
     slug: "cups-n-chai",
-    cta: "View Project",
-    accent: "orange",
     overview:
       "Cups N Chai is a South Asian café in Ann Arbor celebrated for its cultural comfort and warm hospitality. Its signature chai, street food, and desserts have made it a local favorite among students, families, and food lovers.",
     challenge:
@@ -3853,7 +3677,6 @@ export const projects: Project[] = [
       "I designed a custom ordering system tailored to Cups n Chai’s needs. The goal was to build a seamless, branded digital experience that feels as warm and welcoming as their café, while introducing features like loyalty rewards, quick reordering, and clearer navigation. This system empowers Cups n Chai to own their customer journey end-to-end instead of relying on a generic third-party platform.",
     figmaUrl:
       "https://www.figma.com/design/q5eoKaZVFJdFfHHUTqt62r/407_ResponsiveProject_akowara?t=QpjGIgDNhPxM2cF4-0",
-    heroLayout: "editorial",
     heroHeadline:
       "Regulars order the same chai every week and *start over* every time. The new app *remembers* them.",
     heroProblem:
@@ -3890,8 +3713,6 @@ export const projects: Project[] = [
             image: "/images/projects/cups-n-chai/heuristic-evaluation.png",
             imageAlt:
               "Heuristic evaluation of the Cups N Chai mobile site, annotated with navigation, menu, and form issues",
-            // Tall portrait board — narrowed so it doesn't dominate the section.
-            imageSize: "medium",
             caption:
               "Heuristic evaluation annotating usability pain points across the current mobile ordering flow.",
           },
@@ -3994,7 +3815,6 @@ export const projects: Project[] = [
             subheading: "Key Findings",
             description:
               "Three findings defined what a dedicated ordering system had to fix.",
-            pointsCollapsible: true,
             points: [
               {
                 title: "Ordering Flow Inefficiency",
@@ -4035,8 +3855,6 @@ export const projects: Project[] = [
             image: "/images/projects/cups-n-chai/sketches.gif",
             imageAlt:
               "Sketches exploring homepage, menu flow, and loyalty feature concepts",
-            // Tall portrait board — narrowed so it doesn't dominate the section.
-            imageSize: "medium",
             caption: "",
           },
           {
@@ -4100,7 +3918,6 @@ export const projects: Project[] = [
             subheading: "What I learn..",
             description:
               "Two lessons from designing a café’s first in-house ordering experience.",
-            pointsCollapsible: true,
             points: [
               {
                 title: "Convenience Drives Loyalty",

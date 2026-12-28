@@ -197,7 +197,7 @@ export default function ImpactCharts({
 }) {
   return (
     <div className="mt-8 space-y-5">
-      {/* Two bento tiles, side by side from md up. Inside each one the plot
+      {/* Two tiles, side by side from md up. Inside each one the plot
           sits above its headline figure, so the evidence is read before the
           conclusion at any width. */}
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">

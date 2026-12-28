@@ -14,6 +14,27 @@ import { startHeroStage, type HeroStage } from "@/components/heroStage";
 
 const WORK_PATH = "/work";
 
+// The bushes open on a first visit, then stay out of the way until a day later.
+const INTRO_KEY = "garden-intro-seen";
+const INTRO_REST_MS = 24 * 60 * 60 * 1000;
+
+function shouldPlayIntro(): boolean {
+  try {
+    const seenAt = Number(window.localStorage.getItem(INTRO_KEY));
+    return !seenAt || Date.now() - seenAt > INTRO_REST_MS;
+  } catch {
+    return true;
+  }
+}
+
+function rememberIntro() {
+  try {
+    window.localStorage.setItem(INTRO_KEY, String(Date.now()));
+  } catch {
+    // Private windows can refuse storage; the intro then plays on each visit.
+  }
+}
+
 export default function GardenHero() {
   const router = useRouter();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -86,6 +107,8 @@ export default function GardenHero() {
       },
       () => router.push(WORK_PATH),
       (time, bushesGone) => soundRef.current?.follow(time, bushesGone),
+      shouldPlayIntro(),
+      rememberIntro,
     );
     stageRef.current = stage;
     return () => {
