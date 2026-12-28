@@ -12,7 +12,7 @@
 // ── A short bold heading + its explanation ──
 // The shape the case studies repeat everywhere: Key Findings, Key Insights,
 // Priority Legend, Final Solution, Validation Signals, Overall Design Phase,
-// and the "What I learn.." lessons. Rendered by GardenMethod.tsx.
+// and the "What I Learned" lessons. Rendered by GardenMethod.tsx.
 export type ProcessPoint = {
   title: string; // bold heading, e.g. "Key actions were hard to discover"
   text: string; // the explanation underneath
@@ -1093,7 +1093,7 @@ export const projects: Project[] = [
       {
         id: "reflection",
         label: "Reflection",
-        subheading: "What I learn..",
+        subheading: "What I Learned",
         description: "",
         insights: [],
         image: "",
@@ -1101,7 +1101,7 @@ export const projects: Project[] = [
         caption: "",
         blocks: [
           {
-            subheading: "What I learn..",
+            subheading: "What I Learned",
             description:
               "Four lessons from taking a multi-feature fashion platform from strategy through testing.",
             points: [
@@ -1523,7 +1523,7 @@ export const projects: Project[] = [
       {
         id: "reflection",
         label: "Reflection",
-        subheading: "What I learn..",
+        subheading: "What I Learned",
         description:
           "Three lessons from redesigning onboarding for a complex enterprise workflow.",
         insights: [],
@@ -1532,7 +1532,7 @@ export const projects: Project[] = [
         caption: "",
         blocks: [
           {
-            subheading: "What I learn..",
+            subheading: "What I Learned",
             description:
               "Three lessons from redesigning onboarding for a complex enterprise workflow.",
             points: [
@@ -2679,7 +2679,7 @@ export const projects: Project[] = [
       {
         id: "reflection",
         label: "Reflection",
-        subheading: "What I learn..",
+        subheading: "What I Learned",
         description: "",
         insights: [],
         image: "",
@@ -2687,7 +2687,7 @@ export const projects: Project[] = [
         caption: "",
         blocks: [
           {
-            subheading: "What I learn..",
+            subheading: "What I Learned",
             description: "Key takeaways from the project",
             points: [
               {
@@ -3276,7 +3276,7 @@ export const projects: Project[] = [
       {
         id: "reflection",
         label: "Reflection",
-        subheading: "What I learn..",
+        subheading: "What I Learned",
         description: "",
         insights: [],
         image: "",
@@ -3284,7 +3284,7 @@ export const projects: Project[] = [
         caption: "",
         blocks: [
           {
-            subheading: "What I learn..",
+            subheading: "What I Learned",
             description:
               "Three lessons from designing an email onboarding system for a client.",
             points: [
@@ -3575,7 +3575,7 @@ export const projects: Project[] = [
       {
         id: "reflection",
         label: "Reflection",
-        subheading: "What I learn..",
+        subheading: "What I Learned",
         description: "",
         insights: [],
         image: "",
@@ -3583,7 +3583,7 @@ export const projects: Project[] = [
         caption: "",
         blocks: [
           {
-            subheading: "What I learn..",
+            subheading: "What I Learned",
             description:
               "Two lessons from designing a meal planning app around real student routines.",
             points: [
@@ -3907,7 +3907,7 @@ export const projects: Project[] = [
       {
         id: "reflection",
         label: "Reflection",
-        subheading: "What I learn..",
+        subheading: "What I Learned",
         description: "",
         insights: [],
         image: "",
@@ -3915,7 +3915,7 @@ export const projects: Project[] = [
         caption: "",
         blocks: [
           {
-            subheading: "What I learn..",
+            subheading: "What I Learned",
             description:
               "Two lessons from designing a café’s first in-house ordering experience.",
             points: [

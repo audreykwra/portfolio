@@ -17,9 +17,9 @@ const experience = [
     dates: "June 2026 – December 2026",
     role: "Marketing Automation & Web Design Specialist",
     highlights: [
-      "Map the end-to-end customer lead journey, from instant bridged calls and AI chatbot interactions to 30-day follow-ups and call outcome tracking, and build it into Lead Engine, a reusable system of 20 automated workflows in GoHighLevel and Zapier",
-      "Build API-integrated reporting dashboards that centralize campaign metrics and lead tracking across 17+ paid advertising campaigns and 9+ client accounts, turning complex data into clear visualizations",
-      "Design and develop 8+ subscription-based client websites in Webflow using a scalable design system and component library, and create SEO blogs plus ad visuals and videos in Adobe Illustrator and Premiere Pro",
+      "Mapped the end-to-end customer lead journey, from instant bridged calls and AI chatbot interactions to 30-day follow-ups and call outcome tracking, and built it into Lead Engine, a reusable system of 20 automated workflows in GoHighLevel and Zapier",
+      "Built API-integrated reporting dashboards that centralized campaign metrics and lead tracking across 17+ paid advertising campaigns and 9+ client accounts, turning complex data into clear visualizations",
+      "Designed and developed 8+ subscription-based client websites in Webflow using a scalable design system and component library, and created SEO blogs plus ad visuals and videos in Adobe Illustrator and Premiere Pro",
     ],
   },
   {
