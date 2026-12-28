@@ -1,21 +1,8 @@
-import Navbar from "@/components/Navbar";
-import HeroPicnic from "@/components/HeroPicnic";
-import ToolsSection from "@/components/ToolsSection";
-import WorkSection from "@/components/WorkSection";
-import ContactFooter from "@/components/ContactFooter";
+import GardenHero from "@/components/GardenHero";
 
-// This is your whole one-page portfolio.
-// The sections render top-to-bottom in this order.
+// ── Home ──
+// The bush intro and the garden door. The projects live on /work, and the tools
+// belong to /about.
 export default function Home() {
-  return (
-    <>
-      <Navbar />
-      <main>
-        <HeroPicnic />
-        <ToolsSection />
-        <WorkSection />
-      </main>
-      <ContactFooter />
-    </>
-  );
+  return <GardenHero />;
 }

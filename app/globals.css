@@ -2,14 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Theme colours as "red green blue", so Tailwind can add opacity to them.
+   app/garden.css overrides these on the garden pages. */
+:root {
+  --cream: 255 253 245;
+  --cream-deep: 255 247 232;
+  --ink: 31 31 31;
+  --sand: 232 220 200;
+  --chai: 232 153 92;
+  --chai-soft: 251 230 210;
+  --sunshine-soft: 255 239 194;
+  --sky-soft: 214 240 255;
+}
+
 html {
   /* Smooth scrolling when nav links jump to a section */
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: theme("colors.cream");
-  color: theme("colors.ink");
+  background-color: rgb(var(--cream));
+  color: rgb(var(--ink));
 }
 
 /* Offset anchor targets so the sticky navbar doesn't cover section headings */

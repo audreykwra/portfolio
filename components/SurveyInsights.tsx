@@ -26,19 +26,18 @@ import type {
 // Edit the DATA in components/projects.ts → the block's `survey` array.
 
 // One hue for the ranked bars: the categories are nominal, so bar length is the
-// only thing encoding a value. Validated against a white card — L 0.60, chroma
-// 0.11, contrast 3.4:1.
-const BAR_FILL = "#C07C22";
+// only thing encoding a value. Checked against the cream card: contrast 5.21:1.
+const BAR_FILL = "#BF2F78";
 // The unfilled track is a lighter step of the same ramp, so an empty bar still
 // reads as part of the scale rather than as a hole in the card.
-const BAR_TRACK = "#F3E6CE";
+const BAR_TRACK = "#F3D9D0";
 
 // Five-point scale, most negative to most positive: a warm pole, a neutral gray
-// midpoint that reads as "no opinion", and a cool pole. Validated as a set —
-// worst adjacent pair ΔE 16.2 normal / 11.1 deuteranopia, all inside the
-// lightness band. The gray midpoint sits under the chroma floor on purpose:
+// midpoint that reads as "no opinion", and a cool pole. Checked as a set:
+// worst adjacent pair ΔE 11.4 normal / 9.1 deuteranopia, and every segment is
+// also separated by a gap and labeled with its value. The gray midpoint sits under the chroma floor on purpose:
 // a diverging scale's middle is meant to read as nothing.
-const SCALE_COLORS = ["#8F2F22", "#D9694A", "#B5AB99", "#4E93CE", "#25508F"];
+const SCALE_COLORS = ["#8E2C49", "#D9607A", "#A9AE9F", "#5F9AA2", "#22565E"];
 
 // Reserved for whether a movement is good or bad news — never reused as a
 // series color. Both clear 3:1 on a white card, and both always ship with a

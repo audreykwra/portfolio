@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/Navbar";
-import ContactFooter from "@/components/ContactFooter";
+import { contact } from "@/components/ContactFooter";
+import GardenFooter from "@/components/GardenFooter";
+import GardenHeader from "@/components/GardenHeader";
+
+// ── Resume: a sheet of paper laid on the garden bed ──
 
 export const metadata: Metadata = {
   title: "Resume — Audrey Kowara",
 };
 
+// Wrap the results worth noticing in *asterisks* to set them in bold.
 const experience = [
   {
     company: "ONTRAC Homeservice Marketing",
     location: "Grand Rapids, MI",
-    dates: "July 2026 – present",
+    dates: "June 2026 – December 2026",
     role: "Marketing Automation & Web Design Specialist",
     highlights: [
       "Map the end-to-end customer lead journey, from instant bridged calls and AI chatbot interactions to 30-day follow-ups and call outcome tracking, and build it into Lead Engine, a reusable system of 20 automated workflows in GoHighLevel and Zapier",
@@ -26,7 +30,7 @@ const experience = [
     highlights: [
       "Led mixed-method research using FullStory analytics, interviews, surveys, and usability testing, synthesizing findings into key pain points across the onboarding experience",
       "Redesigned the end-to-end onboarding journey in Figma, translating research insights into wireframes, user flows, and interface designs that simplified project setup, lab integration, and sitemap configuration",
-      "Iterated prototypes through repeated testing, reducing moderator assistance by 53% and user errors by 62% and achieving a System Usability Scale score of 77, above the industry benchmark of 68",
+      "Iterated prototypes through repeated testing, *reducing moderator assistance by 53% and user errors by 62%* and achieving a *System Usability Scale score of 77*, above the industry benchmark of 68",
     ],
   },
   {
@@ -60,34 +64,60 @@ const experience = [
   },
 ];
 
+function Highlight({ text }: { text: string }) {
+  // Splitting on the asterisks leaves the marked parts at the odd positions.
+  return (
+    <li>
+      {text.split("*").map((part, index) => {
+        if (index % 2 === 1) {
+          return <b key={index}>{part}</b>;
+        }
+        return part;
+      })}
+    </li>
+  );
+}
+
 export default function ResumePage() {
   return (
-    <>
-      <Navbar />
-      <main className="bg-cream text-ink">
-        <div className="mx-auto max-w-4xl px-5 py-12 md:py-20">
-          <h1 className="mb-8 text-center text-3xl font-extrabold text-chai md:text-4xl">
-            Resume
-          </h1>
+    <div className="g resume">
+      <main className="bed">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="fill" src="/images/garden/wall-moss.webp" alt="" />
+        <div className="tp" aria-hidden="true" />
+        <div className="lt">
+          <GardenHeader current="resume" />
+        </div>
+        <article className="paper">
+          <div className="top">
+            <h1>Resume</h1>
+            <div className="cn">
+              <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">
+                LinkedIn
+              </a>
+            </div>
+          </div>
           {experience.map(({ company, location, dates, role, highlights }) => (
-            <section key={company} className="border-t border-sand py-8">
-              <div className="flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between md:gap-6">
-                <h2 className="text-xl font-extrabold">{company}</h2>
-                <p className="shrink-0 text-sm font-semibold text-ink/75">{dates}</p>
+            <section key={company}>
+              <div className="d">
+                <p>{dates}</p>
+                <p>{location}</p>
               </div>
-              <p className="mt-1">
-                <strong>{role}</strong> · {location}
-              </p>
-              <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-ink/90 marker:text-chai">
-                {highlights.map((highlight) => (
-                  <li key={highlight} className="pl-1">{highlight}</li>
-                ))}
-              </ul>
+              <div>
+                <h2>{company}</h2>
+                <p className="ro">{role}</p>
+                <ul>
+                  {highlights.map((highlight) => (
+                    <Highlight key={highlight} text={highlight} />
+                  ))}
+                </ul>
+              </div>
             </section>
           ))}
-        </div>
+        </article>
       </main>
-      <ContactFooter />
-    </>
+      <GardenFooter />
+    </div>
   );
 }

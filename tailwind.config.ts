@@ -6,21 +6,23 @@ const config: Config = {
   theme: {
     extend: {
       // ── Playful, Snoopy/Peanuts-inspired color palette ──
-      // Edit these hex values to re-skin the whole site at once.
+      // Edit these hex values to re-skin the whole site at once. The ones written
+      // as var() hold their values in app/globals.css, so the garden pages can
+      // swap them without a second set of components.
       colors: {
-        cream: "#FFFDF5", // main page background
-        "cream-deep": "#FFF7E8", // slightly warmer cream for alternating sections
+        cream: "rgb(var(--cream) / <alpha-value>)", // main page background
+        "cream-deep": "rgb(var(--cream-deep) / <alpha-value>)", // slightly warmer cream for alternating sections
         sky: "#8ED8FF", // bright sky blue accent
-        "sky-soft": "#D6F0FF", // softer sky for backgrounds
-        ink: "#1F1F1F", // soft black text
+        "sky-soft": "rgb(var(--sky-soft) / <alpha-value>)", // softer sky for backgrounds
+        ink: "rgb(var(--ink) / <alpha-value>)", // soft black text
         sunshine: "#FFD166", // warm yellow / mustard accent
-        "sunshine-soft": "#FFEFC2", // softer mustard for card backgrounds
+        "sunshine-soft": "rgb(var(--sunshine-soft) / <alpha-value>)", // softer mustard for card backgrounds
         cherry: "#D85C5C", // warm tomato red accent
         "cherry-soft": "#FBDDDD", // softer tomato for card backgrounds
         grass: "#7CC576", // friendly grass green accent
         "grass-soft": "#DDF2D8", // softer green for card backgrounds
-        chai: "#E8995C", // warm chai / peach orange accent
-        "chai-soft": "#FBE6D2", // softer chai for card backgrounds
+        chai: "rgb(var(--chai) / <alpha-value>)", // warm chai / peach orange accent
+        "chai-soft": "rgb(var(--chai-soft) / <alpha-value>)", // softer chai for card backgrounds
         teal: "#5FBDB0", // road-trip teal accent (PathPal)
         "teal-soft": "#D6F0EC", // softer teal for card backgrounds
         pink: "#F2A0B6", // soft pink accent (STYLD)
@@ -29,7 +31,7 @@ const config: Config = {
         "lavender-soft": "#E9E2F8", // softer lavender for card backgrounds
         honey: "#F2C14E", // warm honey-yellow accent (Bloom Meadworks)
         "honey-soft": "#FBEDC4", // softer honey for card backgrounds
-        sand: "#E8DCC8", // subtle border color
+        sand: "rgb(var(--sand) / <alpha-value>)", // subtle border color
       },
       fontFamily: {
         // Wired up to the Google fonts loaded in app/layout.tsx

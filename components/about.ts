@@ -24,12 +24,21 @@ export const aboutHero = {
   // placeholder rather than a broken image.
   photo: "/images/about/portrait.jpg",
   photoAlt: "Audrey Kowara",
+  // The roles beside the "How I've Grown" heading.
+  roles: [
+    "UI/UX Designer",
+    "Graphic Designer",
+    "Product Designer",
+    "UX Researcher",
+    "Digital Marketing",
+    "Front-End Developer",
+  ],
   // The repeating strip along the bottom of the hero.
   marquee: "Research · Product Thinking · Visual Design · Front-End",
 };
 
-// ── Life Outside Work ──
-// One entry per scrapbook spread. `photos` are slots: drop files at those
+// ── Life in Full Bloom ──
+// One entry per row of photos. `photos` are slots: drop files at those
 // paths and they appear; until then each shows its own placeholder.
 //
 // The captions below are prompts, not facts. Replace them with your own
@@ -48,13 +57,15 @@ export type ScrapbookPhoto = {
 };
 
 export type ScrapbookSpread = {
+  // Only the earlier scrapbook design (Scrapbook.tsx) shows this. The About page
+  // has one heading for all the rows.
   title: string;
   photos: ScrapbookPhoto[];
 };
 
 export const scrapbook: ScrapbookSpread[] = [
   {
-    title: "Away From The Screen",
+    title: "Life in Full Bloom",
     photos: [
       {
         src: "/images/about/scrapbook/kenzo.jpg",
@@ -73,28 +84,6 @@ export const scrapbook: ScrapbookSpread[] = [
         tape: "pink",
       },
       {
-        src: "/images/about/scrapbook/cooking.webp",
-        alt: "Cooking",
-        cropScale: 1.16,
-        caption: "I love to cook!",
-        page: "right",
-        tilt: -1.5,
-        tape: "sky",
-      },
-      {
-        src: "/images/about/scrapbook/surabaya.jpeg",
-        alt: "Surabaya",
-        caption: "My Hometown",
-        page: "right",
-        tilt: 2.5,
-        tape: "pink",
-      },
-    ],
-  },
-  {
-    title: "Places I Love",
-    photos: [
-      {
         src: "/images/about/scrapbook/finland.webp",
         alt: "Finland",
         caption: "Dream Destination - Finland!!",
@@ -102,6 +91,11 @@ export const scrapbook: ScrapbookSpread[] = [
         tilt: -2,
         tape: "sunshine",
       },
+    ],
+  },
+  {
+    title: "Places and Food I Love",
+    photos: [
       {
         src: "/images/about/scrapbook/travel-2.webp",
         alt: "On my travels",
@@ -118,11 +112,6 @@ export const scrapbook: ScrapbookSpread[] = [
         tilt: 1.5,
         tape: "pink",
       },
-    ],
-  },
-  {
-    title: "Yummy in My Belly",
-    photos: [
       {
         src: "/images/about/scrapbook/tacos.jpg",
         alt: "A plate of tacos",
@@ -132,28 +121,12 @@ export const scrapbook: ScrapbookSpread[] = [
         tape: "sky",
       },
       {
-        src: "/images/about/scrapbook/donuts.jpg",
-        alt: "A box of donuts",
-        caption: "Always crave for glazed donuts!!",
-        page: "left",
-        tilt: 2,
-        tape: "sunshine",
-      },
-      {
         src: "/images/about/scrapbook/bowl.jpg",
         alt: "A rice bowl",
         caption: "Love Love Love!! Japanese Food <3",
         page: "right",
         tilt: -1.5,
         tape: "chai",
-      },
-      {
-        src: "/images/about/scrapbook/taiwan-dessert.jpg",
-        alt: "A Taiwanese dessert",
-        caption: "Always down for this dessert!",
-        page: "right",
-        tilt: 2.5,
-        tape: "pink",
       },
     ],
   },

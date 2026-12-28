@@ -22,11 +22,11 @@ export default function ProjectVideoSection({
   // The page is server-rendered, so a missing file's `error` event usually
   // fires before React hydrates and attaches `onError` below, leaving a broken
   // video element instead of the placeholder. On mount, ask the element whether
-  // it already gave up on its source.
+  // it already gave up on its source. A video that was only just added to the
+  // page (after unlocking, or following a link) also says "no source" until the
+  // browser starts on it, so only a recorded error counts.
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.error || video.networkState === video.NETWORK_NO_SOURCE) {
+    if (videoRef.current?.error) {
       setFailed(true);
     }
   }, [src]);

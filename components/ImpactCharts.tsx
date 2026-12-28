@@ -14,12 +14,11 @@ import type { ImpactChart, ImpactHighlight } from "@/components/projects";
 // Edit the DATA in components/projects.ts → the project's
 // `resultsSection.impactCharts` / `impactHighlight`.
 
-// The two series. Both colors clear the categorical checks against a white
-// card: OKLCH chroma above the gray floor, ΔE 22.6 apart under simulated
-// protanopia, and 3:1+ contrast on the surface, so neither the hue difference
+// The two series. Both colors clear the categorical checks against the cream
+// card: ΔE 25.9 apart, 17.1 under simulated deuteranopia, and 3:1+ contrast on the surface, so neither the hue difference
 // nor the fill is doing the work alone (the legend and table view back it up).
-const BEFORE = "#4A7DBE";
-const AFTER = "#D8791F";
+const BEFORE = "#2F6F78";
+const AFTER = "#D9607A";
 const BEFORE_LABEL = "Before Redesign";
 const AFTER_LABEL = "After Redesign";
 

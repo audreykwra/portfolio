@@ -20,7 +20,7 @@ export const journeyItems: JourneyStop[] = [
   {
     org: "ONTRAC Marketing Agency",
     role: "Digital Marketing & Web Design Specialist",
-    date: "Jul 2026 – Present",
+    date: "Jun 2026 – Dec 2026",
     icon: Globe,
     logo: "/images/about/logos/ontrac.jpg",
     photo: "/images/about/journey/ontrac.png",

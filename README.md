@@ -25,9 +25,23 @@ npm start        # run the production build locally
 ```
 app/
   layout.tsx        # fonts, page <title>, global wrapper
-  page.tsx          # assembles the one-page site (section order lives here)
+  page.tsx          # Home: the bush intro and the garden door
+  work/page.tsx     # My Work: the wall of garden doors
+  garden.css        # Secret Garden theme styles (everything under .g)
   globals.css       # Tailwind + a few custom helpers (clouds, tags, scroll offset)
 components/
+  GardenCaseStudy.tsx # the one template behind every /work/<slug> page
+  GardenJourney.tsx # About: the moving stones
+  GardenTools.tsx   # About: the flower pots
+  GardenLife.tsx    # About: the photo cards
+  GardenHeader.tsx  # shared header for the garden pages
+  GardenFooter.tsx  # shared footer for the garden pages
+  GardenHero.tsx    # the home page markup and its text
+  heroStage.ts      # the home intro timeline (bushes, door, walk)
+  gardenSound.ts    # the home page sound: leaves, notes and birds, made in code
+  GardenSoundButton.tsx # the sound switch on the home page
+  WorkWall.tsx      # the project doors and their opening animation
+  garden.ts         # the picture shown on each door
   Navbar.tsx        # sticky, responsive nav + logo
   HeroSection.tsx   # intro text + hanging ID card
   IDCard.tsx        # draggable Framer Motion badge

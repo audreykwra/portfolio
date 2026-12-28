@@ -12,7 +12,8 @@ time.
 Already here:
 
 - `canva.svg`, `expo.svg`, `figma.svg`, `framer.svg`, `json.svg`,
-  `mailchimp.svg`, `miro.svg`, `react-native.svg`
+  `mailchimp.svg`, `miro.svg`, `react-native.svg`, `illustrator.svg`,
+  `premiere-pro.svg`
 
 Still to add:
 
@@ -37,5 +38,5 @@ them, so the marks are the real ones and you are using them as the owner
 intends. Square-ish SVGs work best; they render at 36px inside a 64px tile.
 
 No longer used by the homepage, but left in place in case you want them back:
-`fullstory.svg`, `github.svg`, `illustrator.svg`, `nextjs.svg`, `notion.svg`,
+`fullstory.svg`, `github.svg`, `nextjs.svg`, `notion.svg`,
 `photoshop.svg`, `tailwind.svg`.

@@ -17,11 +17,11 @@
 // diagram itself is fixed, because its shape is the explanation.
 
 // Palette, kept as literals because SVG strokes cannot read Tailwind classes.
-const INK = "#1F1F1F";
-const CHAI = "#E8995C";
-const CHAI_SOFT = "#FBE6D2";
-const SAND = "#E8DCC8";
-const GREY = "#8C8375";
+const INK = "#17301F";
+const CHAI = "#BF2F78";
+const CHAI_SOFT = "#F8DCD6";
+const SAND = "#C8D0C2";
+const GREY = "#6B8070";
 
 // The three people User Y has right-swiped, as x positions on the bottom row.
 const LIKED_X = [140, 320, 500];

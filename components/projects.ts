@@ -417,7 +417,7 @@ export type Project = {
   title: string;
   category: string;
   duration: string; // e.g. "Jan 2026 - May 2026"
-  description: string; // short blurb — used on the stacked card only
+  description: string; // the impact line on each door's sign; only claim what the case study backs up
   role: string; // shown as a chip with a person icon
   tools: string[]; // each shown as a chip with a tool icon
   // ── Detail-page metadata overrides (optional) ──
@@ -498,7 +498,7 @@ export const projects: Project[] = [
     category: "Automotive",
     duration: "Jan 2026 - May 2026",
     description:
-      "An automotive customer experience concept that helps drivers plan safer long-distance trips with smarter routes, stop suggestions, fatigue support, and group coordination.",
+      "Takes the planning load off long-distance drivers, with well-timed break reminders, smart stops, and trip planning that passengers can share.",
     role: "Customer Experience Designer",
     tools: ["Figma"],
     // Detail-page metadata (per brief) — homepage card keeps the fields above.
@@ -841,7 +841,7 @@ export const projects: Project[] = [
     category: "Lifestyle",
     duration: "Jan 2026 - May 2026",
     description:
-      "A styling app that helps users visualize outfits, get personalized guidance, and receive quick feedback from people they trust.",
+      "A styling app with a digital wardrobe that 4 of 5 testers called a must-have. 3 of 5 said they would use it a couple of times per week.",
     role: "Product Designer",
     tools: ["Figma"],
     // Detail-page metadata (from the PDF) — homepage card keeps the fields above.
@@ -1294,7 +1294,7 @@ export const projects: Project[] = [
     category: "B2B SaaS",
     duration: "Aug 2025 - May 2026",
     description:
-      "Redesigned a B2B SaaS onboarding experience to improve clarity, reduce friction, and support users through complex project setup workflows.",
+      "Redesigned a B2B SaaS onboarding that cut user errors by 62% and the assistance users needed by 53%, with a usability (SUS) score of 77.",
     role: "UX Researcher & Designer",
     tools: ["FullStory", "Figma", "FigJam"],
     // Detail-page metadata (per brief) — homepage card keeps the fields above.
@@ -1764,7 +1764,7 @@ export const projects: Project[] = [
     category: "Healthcare",
     duration: "Jan 2025 - Dec 2025",
     description:
-      "A mentorship platform connecting new nurse practitioners with experienced peers for guidance, community, and professional growth.",
+      "Gives new nurse practitioners a mentor in their pocket, through an iOS and Android app that connects them with experienced peers.",
     role: "UI/UX Designer, Front-End Developer",
     tools: ["Figma", "React Native", "JSON", "Expo"],
     // Detail-page metadata (per brief) — homepage card keeps the fields above.
@@ -2487,7 +2487,7 @@ export const projects: Project[] = [
     category: "Lifestyle",
     duration: "Oct 2025 - Dec 2025",
     description:
-      "A local event discovery app that helps newcomers find things to do, connect with groups, and feel more at home in a new city.",
+      "Turns scattered event listings into one simple place where newcomers can find things to do, connect with groups, and feel at home.",
     role: "Product Designer",
     tools: ["Figma"],
     detailPlatform: "Mobile App",
@@ -2900,7 +2900,7 @@ export const projects: Project[] = [
     category: "Email Onboarding UX",
     duration: "Sept 2025 - Dec 2025",
     description:
-      "Improved Bloom Meadworks' email onboarding experience by identifying user needs, drop-off points, and sign-up friction through interviews, surveys, and Mailchimp data.",
+      "Gave a local meadery a complete email sign-up and welcome system, led by the deals and discounts 97.8% of people surveyed wanted.",
     role: "UX Designer",
     tools: ["Figma", "User Interviews", "Surveys", "Mailchimp"],
     // Detail-page metadata (from the BLOM deck) — homepage card keeps the
@@ -3544,7 +3544,7 @@ export const projects: Project[] = [
     category: "Lifestyle",
     duration: "Sept 2025 - Nov 2025",
     description:
-      "A meal planning app that helps busy college students simplify meal prep, stay on budget, and cook more efficiently.",
+      "Turns a busy student's week into a meal plan, a grocery list, and a checkout in one app, so eating well on a budget takes less effort.",
     role: "UX/UI Designer (Individual)",
     tools: ["Figma"],
     detailPlatform: "Mobile App",
@@ -3831,7 +3831,7 @@ export const projects: Project[] = [
     category: "Online Ordering Systems",
     duration: "Aug 2025 - Oct 2025",
     description:
-      "Designed a mobile ordering app for a South Asian café, blending cultural warmth, convenience, and a modern ordering experience.",
+      "Gave a South Asian café its own mobile ordering app, with built-in drink customization that all 3 testers praised.",
     role: "UI/UX Designer",
     tools: ["Figma", "UserTesting"],
     // Detail-page metadata (per brief) — homepage card keeps the fields above.
